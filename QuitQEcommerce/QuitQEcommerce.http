@@ -1,0 +1,6 @@
+@QuitQEcommerce_HostAddress = http://localhost:5173
+
+GET {{QuitQEcommerce_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

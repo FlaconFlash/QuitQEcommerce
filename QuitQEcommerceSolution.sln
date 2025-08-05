@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36212.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuitQEcommerce", "QuitQEcommerce\QuitQEcommerce.csproj", "{D371355B-B573-4CB7-9743-C065C59BDA63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuitQEcommerceTest", "QuitQEcommerceTest\QuitQEcommerceTest.csproj", "{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D371355B-B573-4CB7-9743-C065C59BDA63} = {D371355B-B573-4CB7-9743-C065C59BDA63}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D371355B-B573-4CB7-9743-C065C59BDA63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D371355B-B573-4CB7-9743-C065C59BDA63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D371355B-B573-4CB7-9743-C065C59BDA63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D371355B-B573-4CB7-9743-C065C59BDA63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3BFEF602-D68F-4384-A785-7B37B938E295}
+	EndGlobalSection
+EndGlobal

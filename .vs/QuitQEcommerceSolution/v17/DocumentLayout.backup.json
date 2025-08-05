@@ -1,0 +1,332 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\categoryservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\categoryservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\repositories\\addressrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\repositories\\addressrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\services\\addressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\services\\addressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\userservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\userservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\statusservicetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\statusservicetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\sellerservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\sellerservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\productservicetests..cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\productservicetests..cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\orderservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\orderservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\cartservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\cartservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommercetest\\addressservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8AD116E-A4AB-4AB1-B421-2EC5BEF78A80}|QuitQEcommerceTest\\QuitQEcommerceTest.csproj|solutionrelative:quitqecommercetest\\addressservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\interfaces\\iaddressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\interfaces\\iaddressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\interfaces\\iaddressrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\interfaces\\iaddressrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\models\\errormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\models\\errormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\mappers\\addresslocationprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\mappers\\addresslocationprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\contexts\\quitqecomcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\contexts\\quitqecomcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|c:\\users\\visha\\onedrive\\desktop\\dotnet\\project\\quitqecommercesolution\\quitqecommerce\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D371355B-B573-4CB7-9743-C065C59BDA63}|QuitQEcommerce\\QuitQEcommerce.csproj|solutionrelative:quitqecommerce\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 169,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AddressRepository.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Repositories\\AddressRepository.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Repositories\\AddressRepository.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Repositories\\AddressRepository.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Repositories\\AddressRepository.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T06:15:30.483Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\UserServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\UserServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\UserServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\UserServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:15:12.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "StatusServiceTest.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\StatusServiceTest.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\StatusServiceTest.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\StatusServiceTest.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\StatusServiceTest.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAYwFwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:14:15.364Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CategoryServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\CategoryServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\CategoryServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\CategoryServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\CategoryServiceTests.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAIAwwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:05:06.405Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SellerServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\SellerServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\SellerServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\SellerServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\SellerServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:09:00.08Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProductServiceTests..cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\ProductServiceTests..cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\ProductServiceTests..cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\ProductServiceTests..cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\ProductServiceTests..cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:07:52.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OrderServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\OrderServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\OrderServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\OrderServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\OrderServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:06:32.478Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AddressService.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\AddressService.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Services\\AddressService.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\AddressService.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Services\\AddressService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T15:32:43.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CartServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\CartServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\CartServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\CartServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\CartServiceTests.cs",
+              "ViewState": "AgIAANAAAAAAAAAAAAAAAAcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T04:03:19.748Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AddressServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\AddressServiceTests.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerceTest\\AddressServiceTests.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerceTest\\AddressServiceTests.cs",
+              "RelativeToolTip": "QuitQEcommerceTest\\AddressServiceTests.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAgwBkAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T16:51:03.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IAddressRepository.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Interfaces\\IAddressRepository.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Interfaces\\IAddressRepository.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Interfaces\\IAddressRepository.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Interfaces\\IAddressRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T16:50:47.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ErrorModel.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Models\\ErrorModel.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Models\\ErrorModel.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Models\\ErrorModel.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Models\\ErrorModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T16:50:33.476Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AddressLocationProfile.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Mappers\\AddressLocationProfile.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Mappers\\AddressLocationProfile.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Mappers\\AddressLocationProfile.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Mappers\\AddressLocationProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T15:54:45.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\CartService.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Services\\CartService.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\CartService.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Services\\CartService.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAcwDAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T15:43:45.344Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Services\\AuthService.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T13:32:42.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IAddressService.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Interfaces\\IAddressService.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Interfaces\\IAddressService.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Interfaces\\IAddressService.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Interfaces\\IAddressService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T16:50:51.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Program.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Program.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Program.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T07:05:09.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "QuitQEcomContext.cs",
+              "DocumentMoniker": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Contexts\\QuitQEcomContext.cs",
+              "RelativeDocumentMoniker": "QuitQEcommerce\\Contexts\\QuitQEcomContext.cs",
+              "ToolTip": "C:\\Users\\visha\\OneDrive\\Desktop\\DotNet\\Project\\QuitQEcommerceSolution\\QuitQEcommerce\\Contexts\\QuitQEcomContext.cs",
+              "RelativeToolTip": "QuitQEcommerce\\Contexts\\QuitQEcomContext.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAA3wEIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-03T06:54:23.733Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 69,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
