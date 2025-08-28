@@ -1,10 +1,14 @@
-﻿using Moq;
+﻿using NUnit.Framework;
+using Moq;
 using AutoMapper;
 using QuitQEcommerce.Interfaces;
-using QuitQEcommerce.Models; 
-using QuitQEcommerce.Models.DTOs.Order; 
-using QuitQEcommerce.Services; 
-using QuitQEcommerce.Exceptions; 
+using QuitQEcommerce.Models;
+using QuitQEcommerce.Models.DTOs.Order;
+using QuitQEcommerce.Services;
+using QuitQEcommerce.Exceptions;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
 
 namespace QuitQEcommerce.Tests
 {
@@ -12,6 +16,7 @@ namespace QuitQEcommerce.Tests
     {
         private Mock<IOrderRepository> _mockOrderRepository;
         private Mock<IMapper> _mockMapper;
+        private Mock<IUserRepository> _mockUserRepository; // New: Added mock for IUserRepository
         private OrderService _orderService;
 
         [SetUp]
@@ -19,10 +24,12 @@ namespace QuitQEcommerce.Tests
         {
             _mockOrderRepository = new Mock<IOrderRepository>();
             _mockMapper = new Mock<IMapper>();
+            _mockUserRepository = new Mock<IUserRepository>(); // New: Instantiated mock
 
             _orderService = new OrderService(
                 _mockOrderRepository.Object,
-                _mockMapper.Object
+                _mockMapper.Object,
+                _mockUserRepository.Object // New: Passed the mock object
             );
         }
 
@@ -127,6 +134,7 @@ namespace QuitQEcommerce.Tests
         {
             _mockOrderRepository = null;
             _mockMapper = null;
+            _mockUserRepository = null; // New: Cleared mock object
             _orderService = null;
         }
     }

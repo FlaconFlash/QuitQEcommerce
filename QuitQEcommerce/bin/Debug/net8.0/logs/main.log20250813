@@ -1,0 +1,53 @@
+2025-08-13 10:12:22,923 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: string
+2025-08-13 10:12:22,958 [.NET TP Worker] INFO  AuthService - Login attempt for username: string from IP: Unknown
+2025-08-13 10:12:24,540 [.NET TP Worker] WARN  AuthService - Login failed: Invalid username 'string' from IP: Unknown
+2025-08-13 10:12:24,871 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'string': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 226
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 128
+2025-08-13 10:23:44,492 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 10:23:44,534 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 10:23:47,215 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 10:23:47,220 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 10:48:17,080 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 10:48:17,130 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 10:48:21,295 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 10:48:21,329 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 10:58:09,714 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 10:58:09,803 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 10:58:12,520 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 10:58:12,526 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 11:01:18,226 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 11:01:18,245 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 11:01:18,954 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 11:01:18,957 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 11:58:21,329 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 11:58:21,574 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 11:58:27,133 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 11:58:27,135 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 12:04:49,438 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 12:04:49,563 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 12:04:54,941 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 12:04:54,950 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-13 12:07:03,792 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 12:07:03,809 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 12:07:04,035 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'admin' from IP: Unknown
+2025-08-13 12:07:04,390 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'admin': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-13 12:07:18,741 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal
+2025-08-13 12:07:18,742 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal from IP: Unknown
+2025-08-13 12:07:18,782 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'vishal' from IP: Unknown
+2025-08-13 12:07:19,068 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'vishal': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-13 12:07:27,103 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal
+2025-08-13 12:07:27,104 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal from IP: Unknown
+2025-08-13 12:07:27,195 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal, Role: Buyer, RefId: 1 from IP: Unknown
+2025-08-13 12:07:27,195 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal
+2025-08-13 13:13:28,163 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-13 13:13:28,206 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-13 13:13:29,224 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-13 13:13:29,228 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin

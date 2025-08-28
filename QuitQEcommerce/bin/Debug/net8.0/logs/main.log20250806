@@ -1,0 +1,142 @@
+2025-08-06 15:11:50,596 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: tommy
+2025-08-06 15:11:50,656 [.NET TP Worker] INFO  AuthService - Starting registration process for username: tommy with role: Buyer
+2025-08-06 15:11:52,046 [.NET TP Worker] WARN  AuthService - Registration failed: Address with ID 1 not found
+2025-08-06 15:11:52,334 [.NET TP Worker] WARN  AuthenticationController - User registration failed: Dependent entity not found (e.g., AddressId 1).
+QuitQEcommerce.Exceptions.NoSuchEntityException: Address with ID 1 not found.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 100
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 15:12:04,209 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: tommy
+2025-08-06 15:12:04,209 [.NET TP Worker] INFO  AuthService - Starting registration process for username: tommy with role: Buyer
+2025-08-06 15:12:04,578 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: tommy
+2025-08-06 15:12:04,727 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 1012
+2025-08-06 15:12:04,864 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1012 with role: Buyer
+2025-08-06 15:12:05,157 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: tommy with role: Buyer
+2025-08-06 15:12:05,158 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: tommy
+2025-08-06 15:13:28,724 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: tommy
+2025-08-06 15:13:28,725 [.NET TP Worker] INFO  AuthService - Starting registration process for username: tommy with role: Buyer
+2025-08-06 15:13:28,767 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'tommy' already exists
+2025-08-06 15:13:28,933 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'tommy' or email 'tommy@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'tommy' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 15:14:28,575 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: tommy
+2025-08-06 15:14:28,581 [.NET TP Worker] INFO  AuthService - Login attempt for username: tommy from IP: Unknown
+2025-08-06 15:14:28,672 [.NET TP Worker] INFO  AuthService - Login successful for username: tommy, Role: Buyer, RefId: 1012 from IP: Unknown
+2025-08-06 15:14:28,672 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: tommy
+2025-08-06 23:10:50,034 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: string
+2025-08-06 23:10:50,071 [.NET TP Worker] INFO  AuthService - Login attempt for username: string from IP: Unknown
+2025-08-06 23:10:51,227 [.NET TP Worker] WARN  AuthService - Login failed: Invalid username 'string' from IP: Unknown
+2025-08-06 23:10:51,443 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'string': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 226
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 126
+2025-08-06 23:12:35,478 [.NET TP Worker] INFO  AuthenticationController - Admin registration attempt for username: string
+2025-08-06 23:12:35,497 [.NET TP Worker] INFO  AuthService - Starting registration process for username: string with role: Admin
+2025-08-06 23:12:36,209 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: string
+2025-08-06 23:12:36,339 [.NET TP Worker] INFO  AuthService - Admin user created successfully with ID: 1013
+2025-08-06 23:12:36,493 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1013 with role: Admin
+2025-08-06 23:12:36,817 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: string with role: Admin
+2025-08-06 23:12:36,819 [.NET TP Worker] INFO  AuthenticationController - Admin registration successful for username: string
+2025-08-06 23:13:57,271 [.NET TP Worker] INFO  AuthenticationController - Admin registration attempt for username: ramu
+2025-08-06 23:13:57,271 [.NET TP Worker] INFO  AuthService - Starting registration process for username: ramu with role: Admin
+2025-08-06 23:13:57,308 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: ramu
+2025-08-06 23:13:57,332 [.NET TP Worker] INFO  AuthService - Admin user created successfully with ID: 1014
+2025-08-06 23:13:57,368 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1014 with role: Admin
+2025-08-06 23:13:57,398 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: ramu with role: Admin
+2025-08-06 23:13:57,398 [.NET TP Worker] INFO  AuthenticationController - Admin registration successful for username: ramu
+2025-08-06 23:15:13,375 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: string
+2025-08-06 23:15:13,377 [.NET TP Worker] INFO  AuthService - Starting registration process for username: string with role: Buyer
+2025-08-06 23:15:13,402 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'string' already exists
+2025-08-06 23:15:13,610 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'string' or email 'user@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'string' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 23:16:07,364 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: string
+2025-08-06 23:16:07,365 [.NET TP Worker] INFO  AuthService - Starting registration process for username: string with role: Buyer
+2025-08-06 23:16:07,378 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'string' already exists
+2025-08-06 23:16:07,483 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'string' or email 'user@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'string' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 23:16:24,983 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: ramu
+2025-08-06 23:16:24,990 [.NET TP Worker] INFO  AuthService - Starting registration process for username: ramu with role: Buyer
+2025-08-06 23:16:25,010 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'ramu' already exists
+2025-08-06 23:16:25,103 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'ramu' or email 'ramu@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'ramu' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 23:16:34,151 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: ramu
+2025-08-06 23:16:34,152 [.NET TP Worker] INFO  AuthService - Starting registration process for username: ramu with role: Buyer
+2025-08-06 23:16:34,163 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'ramu' already exists
+2025-08-06 23:16:34,260 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'ramu' or email 'raj@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'ramu' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 23:16:48,600 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: raji
+2025-08-06 23:16:48,600 [.NET TP Worker] INFO  AuthService - Starting registration process for username: raji with role: Buyer
+2025-08-06 23:16:48,695 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: raji
+2025-08-06 23:16:48,733 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 1015
+2025-08-06 23:16:48,767 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1015 with role: Buyer
+2025-08-06 23:16:48,795 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: raji with role: Buyer
+2025-08-06 23:16:48,795 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: raji
+2025-08-06 23:17:18,115 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: raji
+2025-08-06 23:17:18,115 [.NET TP Worker] INFO  AuthService - Starting registration process for username: raji with role: Buyer
+2025-08-06 23:17:18,136 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'raji' already exists
+2025-08-06 23:17:18,237 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'raji' or email 'raj2@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'raji' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 36
+2025-08-06 23:18:19,984 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: string
+2025-08-06 23:18:19,985 [.NET TP Worker] INFO  AuthService - Starting registration process for username: string with role: Seller
+2025-08-06 23:18:19,998 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'string' already exists
+2025-08-06 23:18:20,111 [.NET TP Worker] WARN  AuthenticationController - Seller registration failed: Seller with username 'string' or email 'user@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'string' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66
+2025-08-06 23:18:54,933 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: vasavi
+2025-08-06 23:18:54,933 [.NET TP Worker] INFO  AuthService - Starting registration process for username: vasavi with role: Seller
+2025-08-06 23:18:54,991 [.NET TP Worker] WARN  AuthService - Registration failed: Address with ID 0 not found
+2025-08-06 23:18:55,065 [.NET TP Worker] WARN  AuthenticationController - Seller registration failed: Dependent entity not found (e.g., AddressId 0).
+QuitQEcommerce.Exceptions.NoSuchEntityException: Address with ID 0 not found.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 108
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66
+2025-08-06 23:19:00,691 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: vasavi
+2025-08-06 23:19:00,692 [.NET TP Worker] INFO  AuthService - Starting registration process for username: vasavi with role: Seller
+2025-08-06 23:19:00,744 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: vasavi
+2025-08-06 23:19:00,776 [.NET TP Worker] INFO  AuthService - Seller created successfully with ID: 4
+2025-08-06 23:19:01,123 [.NET TP Worker] ERROR AuthenticationController - An unexpected error occurred during seller registration for username 'vasavi'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The INSERT statement conflicted with the FOREIGN KEY constraint "FK_UserRoles_Users_UserId". The conflict occurred in database "dbQuitQEcommerce", table "dbo.Users", column 'UserId'.
+The statement has been terminated.
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+ClientConnectionId:af8adc07-cfa8-48d7-b4e6-e04fb8b6b6f4
+Error Number:547,State:0,Class:16
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at QuitQEcommerce.Repositories.RepositoryDB`2.Add(T item) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Repositories\RepositoryDB.cs:line 23
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 190
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66
+2025-08-06 23:19:24,118 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: vasavi
+2025-08-06 23:19:24,118 [.NET TP Worker] INFO  AuthService - Starting registration process for username: vasavi with role: Seller
+2025-08-06 23:19:24,127 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'vasavi' already exists
+2025-08-06 23:19:24,320 [.NET TP Worker] WARN  AuthenticationController - Seller registration failed: Seller with username 'vasavi' or email 'user@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'vasavi' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66

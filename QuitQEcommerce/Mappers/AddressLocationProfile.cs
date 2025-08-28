@@ -2,10 +2,13 @@
 using QuitQEcommerce.Models;
 using QuitQEcommerce.Models.DTOs.Address;
 using QuitQEcommerce.Models.DTOs.Common;
+using QuitQEcommerce.Models.DTOs.Region; // Add this using directive
+using System.Collections.Generic;
+using System.Linq;
 
 namespace QuitQEcommerce.Mappers
 {
-    public class AddressLocationProfile : Profile //copying data between different types of objects
+    public class AddressLocationProfile : Profile
     {
         public AddressLocationProfile()
         {
@@ -31,6 +34,15 @@ namespace QuitQEcommerce.Mappers
             CreateMap<CityMaster, StatusDTO>()
                 .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.CityId))
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.CityName));
+
+            CreateMap<CountryMaster, CountryDTO>();
+            CreateMap<StateMaster, StateDTO>();
+            CreateMap<CityMaster, CityDTO>();
+
+            // NEW: Mappings for the new master location DTOs
+            CreateMap<AddCountryDTO, CountryMaster>();
+            CreateMap<AddStateDTO, StateMaster>();
+            CreateMap<AddCityDTO, CityMaster>();
         }
     }
 }

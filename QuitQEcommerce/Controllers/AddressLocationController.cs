@@ -5,8 +5,11 @@ using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models.DTOs.Address;
 using QuitQEcommerce.Models.DTOs.Common;
+using QuitQEcommerce.Models.DTOs.Region;
 using QuitQEcommerce.Models;
 using System.Security.Claims;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 
 namespace QuitQEcommerce.Controllers
@@ -41,78 +44,34 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpGet("countries")]
-        [AllowAnonymous] // Anyone can get list of countries
-        [ProducesResponseType(typeof(ICollection<StatusDTO>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ICollection<CountryDTO>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllCountries()
         {
-            try
-            {
-                var countries = await _addressService.GetAllCountries();
-                return Ok(countries);
-            }
-            catch (NoEntriesInCollectionException neice)
-            {
-                _logger.LogInformation(neice, "No countries found.");
-                return NotFound(new ErrorModel(404, neice.Message));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An unexpected error occurred while getting all countries.");
-                return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
-            }
+            var countries = await _addressService.GetAllCountries();
+            return Ok(countries);
         }
 
         [HttpGet("states/{countryId}")]
-        [AllowAnonymous] // Anyone can get states by country
-        [ProducesResponseType(typeof(ICollection<StatusDTO>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ICollection<StateDTO>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetStatesByCountry(int countryId)
         {
-            try
-            {
-                var states = await _addressService.GetStatesByCountry(countryId);
-                return Ok(states);
-            }
-            catch (NoEntriesInCollectionException neice)
-            {
-                _logger.LogInformation(neice, "No states found for country ID {CountryId}.", countryId);
-                return NotFound(new ErrorModel(404, neice.Message));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An unexpected error occurred while getting states for country ID {CountryId}.", countryId);
-                return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
-            }
+            var states = await _addressService.GetStatesByCountry(countryId);
+            return Ok(states);
         }
 
         [HttpGet("cities/{stateId}")]
-        [AllowAnonymous] // Anyone can get cities by state
-        [ProducesResponseType(typeof(ICollection<StatusDTO>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ICollection<CityDTO>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCitiesByState(int stateId)
         {
-            try
-            {
-                var cities = await _addressService.GetCitiesByState(stateId);
-                return Ok(cities);
-            }
-            catch (NoEntriesInCollectionException neice)
-            {
-                _logger.LogInformation(neice, "No cities found for state ID {StateId}.", stateId);
-                return NotFound(new ErrorModel(404, neice.Message));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An unexpected error occurred while getting cities for state ID {StateId}.", stateId);
-                return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
-            }
+            var cities = await _addressService.GetCitiesByState(stateId);
+            return Ok(cities);
         }
 
         [HttpPost("address")]
+        [AllowAnonymous] // Add this line here to allow unauthenticated users
         [Authorize(Roles = "User,Seller,Admin")] // Users, sellers, and admins can add addresses
         [ProducesResponseType(typeof(AddressDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
@@ -126,9 +85,6 @@ namespace QuitQEcommerce.Controllers
             }
             try
             {
-                // No specific ownership check needed here as users/sellers add addresses for themselves.
-                // The Address entity itself doesn't have a UserId/SellerId directly.
-                // It's linked to User/Seller profile.
                 var newAddress = await _addressService.AddAddress(addressDTO);
                 return Ok(newAddress);
             }
@@ -165,30 +121,11 @@ namespace QuitQEcommerce.Controllers
                 string role = GetUserRoleFromToken();
                 int tokenRefId = GetUserIdFromToken();
 
-                // Check ownership:
-                // This is a complex point. Addresses are generic and can be used by multiple users/sellers
-                // if not tied directly to one. If an address is unique to a user/seller,
-                // you would need to fetch the User/Seller entity that uses this address and check its ID.
-                // Assuming for now that Address objects are intended to be associated with a single User/Seller
-                // or are general-purpose. If general, then only admin should update, or specific ownership check needed.
-                // For simplicity, for User/Seller, we'd need to verify that this address ID is linked to their profile.
-                // If it's a shared address, only Admin can update.
-                // Let's assume for now, for non-admins, they can only update addresses linked to their profile.
-                // This requires fetching the User/Seller and checking if AddressId matches their AddressId.
-                // This logic is not directly in AddressService or AddressRepository.
-                // It would require additional service logic.
-                // For demonstration, will allow Admins to update any, others restricted for now if not tied.
-
                 if (role == "User" || role == "Seller")
                 {
-                    // This is a placeholder for a real ownership check.
-                    // A proper implementation would check if this address.AddressId is the User.AddressId or Seller.AddressId
-                    // associated with the tokenRefId. Without this, users/sellers could update any address.
-                    // To avoid over-permission, explicitly forbid if not admin.
                     _logger.LogWarning("{Role} user {TokenRefId} attempted to update address {AddressId} without clear ownership check.", role, tokenRefId, addressDTO.AddressId);
                     return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to update this address. (Ownership check not fully implemented for non-admin roles)"));
                 }
-
 
                 var updatedAddress = await _addressService.UpdateAddress(addressDTO);
                 return Ok(updatedAddress);
@@ -226,7 +163,6 @@ namespace QuitQEcommerce.Controllers
                 string role = GetUserRoleFromToken();
                 int tokenRefId = GetUserIdFromToken();
 
-                // Similar ownership check needed for deletion as for update.
                 if (role == "User" || role == "Seller")
                 {
                     _logger.LogWarning("{Role} user {TokenRefId} attempted to delete address {AddressId} without clear ownership check.", role, tokenRefId, addressId);
@@ -251,6 +187,79 @@ namespace QuitQEcommerce.Controllers
                 _logger.LogError(ex, "An unexpected error occurred while deleting address with ID {AddressId}.", addressId);
                 return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
             }
+        }
+
+        // NEW: Endpoints for managing master location data
+        [HttpPost("country")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AddCountry([FromBody] AddCountryDTO countryDTO)
+        {
+            var newCountry = await _addressService.AddCountry(countryDTO);
+            return Ok(newCountry);
+        }
+
+        [HttpPut("country")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateCountry([FromBody] CountryDTO countryDTO)
+        {
+            var updatedCountry = await _addressService.UpdateCountry(countryDTO);
+            return Ok(updatedCountry);
+        }
+
+        [HttpDelete("country/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> DeleteCountry(int id)
+        {
+            var result = await _addressService.DeleteCountry(id);
+            return Ok(result);
+        }
+
+        [HttpPost("state")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AddState([FromBody] AddStateDTO stateDTO)
+        {
+            var newState = await _addressService.AddState(stateDTO);
+            return Ok(newState);
+        }
+
+        [HttpPut("state")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateState([FromBody] StateDTO stateDTO)
+        {
+            var updatedState = await _addressService.UpdateState(stateDTO);
+            return Ok(updatedState);
+        }
+
+        [HttpDelete("state/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> DeleteState(int id)
+        {
+            var result = await _addressService.DeleteState(id);
+            return Ok(result);
+        }
+
+        [HttpPost("city")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AddCity([FromBody] AddCityDTO cityDTO)
+        {
+            var newCity = await _addressService.AddCity(cityDTO);
+            return Ok(newCity);
+        }
+
+        [HttpPut("city")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateCity([FromBody] CityDTO cityDTO)
+        {
+            var updatedCity = await _addressService.UpdateCity(cityDTO);
+            return Ok(updatedCity);
+        }
+
+        [HttpDelete("city/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> DeleteCity(int id)
+        {
+            var result = await _addressService.DeleteCity(id);
+            return Ok(result);
         }
     }
 }

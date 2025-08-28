@@ -2,6 +2,9 @@
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
 
 namespace QuitQEcommerce.Repositories
 {
@@ -32,5 +35,7 @@ namespace QuitQEcommerce.Repositories
                 .Include(a => a.StatusMaster)
                 .ToListAsync();
         }
+
+        // The GetAddressesByUserId method has been removed from here
     }
 }

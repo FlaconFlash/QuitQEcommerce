@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Collections.Generic;
 
 namespace QuitQEcommerce.Models
 {
@@ -19,8 +20,9 @@ namespace QuitQEcommerce.Models
         public int ShippingAddressId { get; set; }
         public Address? ShippingAddress { get; set; }
 
-        [ForeignKey("OrderStatusMaster")]
         public int OrderStatus { get; set; }
+
+        [ForeignKey("OrderStatus")]
         public OrderStatusMaster? OrderStatusMaster { get; set; }
 
         public ICollection<OrderDetails>? OrderDetails { get; set; }

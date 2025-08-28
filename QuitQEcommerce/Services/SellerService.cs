@@ -1,7 +1,13 @@
-﻿using AutoMapper;
+﻿// QuitQEcommerce/Services/SellerService.cs
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models.DTOs.Seller;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Services
 {
@@ -18,12 +24,23 @@ namespace QuitQEcommerce.Services
 
         public async Task<bool> DeleteSeller(int sellerId)
         {
-            var seller = await _sellerRepository.Delete(sellerId);
-            if (seller == null)
+            try
             {
-                throw new NoSuchEntityException($"Seller with ID {sellerId} not found.");
+                var seller = await _sellerRepository.Delete(sellerId);
+                if (seller == null)
+                {
+                    throw new NoSuchEntityException($"Seller with ID {sellerId} not found.");
+                }
+                return true;
             }
-            return true;
+            catch (DbUpdateException)
+            {
+                throw new InvalidOperationException("Cannot delete seller because they have associated products. Please delete them first.");
+            }
+            catch (Exception)
+            {
+                throw new Exception("Failed to delete seller.");
+            }
         }
 
         public async Task<SellerProfileDTO> GetSellerProfile(int sellerId)
@@ -44,7 +61,6 @@ namespace QuitQEcommerce.Services
                 throw new NoSuchEntityException($"Seller with ID {sellerDTO.SellerId} not found.");
             }
 
-            // Map DTO to existing entity, only updating non-null properties
             _mapper.Map(sellerDTO, seller);
 
             var updatedSeller = await _sellerRepository.Update(seller);
@@ -54,6 +70,15 @@ namespace QuitQEcommerce.Services
             }
             return _mapper.Map<SellerProfileDTO>(updatedSeller);
         }
-    }
 
+        public async Task<ICollection<SellerProfileDTO>> GetAllSellers()
+        {
+            var sellers = await _sellerRepository.GetAllSellers();
+            if (sellers == null || !sellers.Any())
+            {
+                throw new NoEntriesInCollectionException("No sellers found.");
+            }
+            return _mapper.Map<ICollection<SellerProfileDTO>>(sellers);
+        }
+    }
 }

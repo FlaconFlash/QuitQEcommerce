@@ -6,6 +6,7 @@ using QuitQEcommerce.Models;
 using QuitQEcommerce.Models.DTOs;
 using QuitQEcommerce.Models.DTOs.Product;
 using QuitQEcommerce.Services;
+using Microsoft.Extensions.Logging;
 
 namespace QuitQEcommerce.Tests
 {
@@ -14,6 +15,7 @@ namespace QuitQEcommerce.Tests
         private Mock<IProductRepository> _mockProductRepository;
         private Mock<IProductImagesRepository> _mockProductImagesRepository;
         private Mock<IMapper> _mockMapper;
+        private Mock<ILogger<ProductService>> _mockLogger;
         private ProductService _productService;
 
         [SetUp]
@@ -22,10 +24,12 @@ namespace QuitQEcommerce.Tests
             _mockProductRepository = new Mock<IProductRepository>();
             _mockProductImagesRepository = new Mock<IProductImagesRepository>();
             _mockMapper = new Mock<IMapper>();
+            _mockLogger = new Mock<ILogger<ProductService>>();
             _productService = new ProductService(
                 _mockProductRepository.Object,
                 _mockProductImagesRepository.Object,
-                _mockMapper.Object
+                _mockMapper.Object,
+                _mockLogger.Object
             );
         }
 
@@ -116,6 +120,7 @@ namespace QuitQEcommerce.Tests
             _mockProductRepository = null;
             _mockProductImagesRepository = null;
             _mockMapper = null;
+            _mockLogger = null;
             _productService = null;
         }
     }

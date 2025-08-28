@@ -1,14 +1,15 @@
-﻿using AutoMapper;
-using Microsoft.Extensions.Logging; // Ensure this is present if using ILogger
+﻿// C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\ProductService.cs
+using AutoMapper;
+using Microsoft.Extensions.Logging;
 using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using QuitQEcommerce.Models.DTOs;
-using QuitQEcommerce.Models.DTOs.Common; // Add this using directive for PaginatedResponseDTO
+using QuitQEcommerce.Models.DTOs.Common;
 using QuitQEcommerce.Models.DTOs.Product;
-using System.Collections.Generic; // Ensure this is present
-using System.Linq; // Ensure this is present
-using System.Threading.Tasks; // Ensure this is present
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Services
 {
@@ -17,14 +18,14 @@ namespace QuitQEcommerce.Services
         private readonly IProductRepository _productRepository;
         private readonly IProductImagesRepository _productImagesRepository;
         private readonly IMapper _mapper;
-        private readonly ILogger<ProductService> _logger; // Added ILogger
+        private readonly ILogger<ProductService> _logger;
 
-        public ProductService(IProductRepository productRepository, IProductImagesRepository productImagesRepository, IMapper mapper, ILogger<ProductService> logger) // Added ILogger to constructor
+        public ProductService(IProductRepository productRepository, IProductImagesRepository productImagesRepository, IMapper mapper, ILogger<ProductService> logger)
         {
             _productRepository = productRepository;
             _productImagesRepository = productImagesRepository;
             _mapper = mapper;
-            _logger = logger; // Initialize logger
+            _logger = logger;
         }
 
         public async Task<QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO> AddProduct(AddProductDTO productDTO)
@@ -37,7 +38,6 @@ namespace QuitQEcommerce.Services
                 _logger.LogError("ProductService: Failed to add product. Repository returned null.");
                 throw new Exception("Failed to add product.");
             }
-            // Fetch with details to return a complete DTO
             var productWithDetails = await _productRepository.GetProductWithDetails(addedProduct.ProductId);
             _logger.LogInformation("ProductService: Successfully added product with ID: {ProductId}", addedProduct.ProductId);
             return _mapper.Map<QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO>(productWithDetails);
@@ -69,26 +69,16 @@ namespace QuitQEcommerce.Services
             return _mapper.Map<QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO>(product);
         }
 
-        /// <summary>
-        /// Searches products with optional filters and returns paginated, mapped DTOs.
-        /// This method has been updated to use the paginated repository method.
-        /// </summary>
-        /// <param name="searchRequest">DTO containing search criteria and pagination parameters.</param>
-        /// <returns>A PaginatedResponseDTO of ProductSearchResponseDTOs.</returns>
         public async Task<PaginatedResponseDTO<ProductSearchResponseDTO>> SearchProducts(ProductSearchRequestDTO searchRequest)
         {
             _logger.LogInformation("ProductService: Searching products with criteria: {@SearchRequest}", searchRequest);
-
             var paginatedProducts = await _productRepository.SearchProductsPaginated(searchRequest);
-
             if (paginatedProducts.TotalCount == 0)
             {
                 _logger.LogInformation("ProductService: No products found for search criteria: {@SearchRequest}", searchRequest);
                 throw new NoEntriesInCollectionException("No products found matching the criteria.");
             }
-
             var mappedItems = _mapper.Map<IEnumerable<ProductSearchResponseDTO>>(paginatedProducts.Items);
-
             return new PaginatedResponseDTO<ProductSearchResponseDTO>(
                 mappedItems,
                 paginatedProducts.TotalCount,
@@ -106,9 +96,7 @@ namespace QuitQEcommerce.Services
                 _logger.LogWarning("ProductService: Product with ID {ProductId} not found for update.", productDTO.ProductId);
                 throw new ProductNotFoundException($"Product with ID {productDTO.ProductId} not found.");
             }
-
             _mapper.Map(productDTO, existingProduct);
-
             var updatedProduct = await _productRepository.Update(existingProduct);
             if (updatedProduct == null)
             {
@@ -129,15 +117,14 @@ namespace QuitQEcommerce.Services
                 _logger.LogWarning("ProductService: Product with ID {ProductId} not found when adding image.", imageDTO.ProductId);
                 throw new ProductNotFoundException($"Product with ID {imageDTO.ProductId} not found.");
             }
-
             var productImage = _mapper.Map<ProductImages>(imageDTO);
             var addedImage = await _productImagesRepository.Add(productImage);
             if (addedImage == null)
             {
+                // This check is crucial for catching repository failures
                 _logger.LogError("ProductService: Failed to add product image for product ID: {ProductId}. Repository returned null.", imageDTO.ProductId);
                 throw new Exception("Failed to add product image.");
             }
-
             var productWithDetails = await _productRepository.GetProductWithDetails(imageDTO.ProductId);
             _logger.LogInformation("ProductService: Successfully added image for product ID: {ProductId}", imageDTO.ProductId);
             return _mapper.Map<QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO>(productWithDetails);
@@ -154,6 +141,16 @@ namespace QuitQEcommerce.Services
             }
             _logger.LogInformation("ProductService: Successfully removed product image with ID: {ImageSino}", imageSino);
             return true;
+        }
+
+        public async Task<ProductImages> GetProductImage(int imageSino)
+        {
+            var image = await _productImagesRepository.Get(imageSino);
+            if (image == null)
+            {
+                throw new NoSuchEntityException($"Product image with ID {imageSino} not found.");
+            }
+            return image;
         }
     }
 }

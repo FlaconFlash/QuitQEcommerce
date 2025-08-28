@@ -1,0 +1,136 @@
+2025-08-07 11:09:50,536 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: string
+2025-08-07 11:09:50,596 [.NET TP Worker] INFO  AuthService - Login attempt for username: string from IP: Unknown
+2025-08-07 11:09:52,791 [.NET TP Worker] INFO  AuthService - Login successful for username: string, Role: Admin, RefId: 1013 from IP: Unknown
+2025-08-07 11:09:52,796 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: string
+2025-08-07 13:14:06,877 [4] ERROR Program - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Program.cs:line 113
+2025-08-07 13:14:24,212 [4] ERROR Program - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Program.cs:line 113
+2025-08-07 13:16:51,934 [.NET TP Worker] INFO  AuthenticationController - Admin registration attempt for username: vishal
+2025-08-07 13:16:51,967 [.NET TP Worker] INFO  AuthService - Starting registration process for username: vishal with role: Admin
+2025-08-07 13:16:53,129 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: vishal
+2025-08-07 13:16:53,233 [.NET TP Worker] INFO  AuthService - Admin user created successfully with ID: 1
+2025-08-07 13:16:53,336 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1 with role: Admin
+2025-08-07 13:16:53,499 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: vishal with role: Admin
+2025-08-07 13:16:53,501 [.NET TP Worker] INFO  AuthenticationController - Admin registration successful for username: vishal
+2025-08-07 13:58:55,840 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: sanjay
+2025-08-07 13:58:55,858 [.NET TP Worker] INFO  AuthService - Starting registration process for username: sanjay with role: Buyer
+2025-08-07 13:58:56,129 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: sanjay
+2025-08-07 13:58:56,198 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 2
+2025-08-07 13:58:56,233 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 2 with role: Buyer
+2025-08-07 13:58:56,280 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: sanjay with role: Buyer
+2025-08-07 13:58:56,281 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: sanjay
+2025-08-07 13:59:16,778 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-07 13:59:16,790 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-07 13:59:16,817 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'sanjay' from IP: Unknown
+2025-08-07 13:59:17,017 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'sanjay': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 126
+2025-08-07 13:59:32,787 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-07 13:59:32,789 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-07 13:59:32,895 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 2 from IP: Unknown
+2025-08-07 13:59:32,895 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-07 14:16:43,575 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: zudio
+2025-08-07 14:16:43,580 [.NET TP Worker] INFO  AuthService - Starting registration process for username: zudio with role: Seller
+2025-08-07 14:16:43,634 [.NET TP Worker] WARN  AuthService - Registration failed: Address with ID 1 not found
+2025-08-07 14:16:43,796 [.NET TP Worker] WARN  AuthenticationController - Seller registration failed: Dependent entity not found (e.g., AddressId 1).
+QuitQEcommerce.Exceptions.NoSuchEntityException: Address with ID 1 not found.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 108
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66
+2025-08-07 14:16:51,662 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: zudio
+2025-08-07 14:16:51,676 [.NET TP Worker] INFO  AuthService - Starting registration process for username: zudio with role: Seller
+2025-08-07 14:16:51,707 [.NET TP Worker] WARN  AuthService - Registration failed: Address with ID 2 not found
+2025-08-07 14:16:51,834 [.NET TP Worker] WARN  AuthenticationController - Seller registration failed: Dependent entity not found (e.g., AddressId 2).
+QuitQEcommerce.Exceptions.NoSuchEntityException: Address with ID 2 not found.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 108
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterSeller(RegisterSellerRequestDTO registerSellerDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 66
+2025-08-07 14:17:47,763 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: zudio
+2025-08-07 14:17:47,765 [.NET TP Worker] INFO  AuthService - Starting registration process for username: zudio with role: Seller
+2025-08-07 14:17:47,813 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: zudio
+2025-08-07 14:17:47,865 [.NET TP Worker] INFO  AuthService - Seller created successfully with ID: 1
+2025-08-07 14:17:47,895 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1 with role: Seller
+2025-08-07 14:17:47,939 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: zudio with role: Seller
+2025-08-07 14:17:47,940 [.NET TP Worker] INFO  AuthenticationController - Seller registration successful for username: zudio
+2025-08-07 14:44:10,900 [4] ERROR Program - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Program.cs:line 113
+2025-08-07 14:44:25,753 [4] ERROR Program - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Program.cs:line 113
+2025-08-07 14:56:18,037 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: vishal
+2025-08-07 14:56:18,069 [.NET TP Worker] INFO  AuthService - Starting registration process for username: vishal with role: Buyer
+2025-08-07 14:56:19,183 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: vishal
+2025-08-07 14:56:19,287 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 1
+2025-08-07 14:56:19,352 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1 with role: Buyer
+2025-08-07 14:56:19,553 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: vishal with role: Buyer
+2025-08-07 14:56:19,555 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: vishal
+2025-08-07 16:27:45,006 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal
+2025-08-07 16:27:45,042 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal from IP: Unknown
+2025-08-07 16:27:46,625 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal, Role: Buyer, RefId: 1 from IP: Unknown
+2025-08-07 16:27:46,627 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal
+2025-08-07 16:39:26,119 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: user
+2025-08-07 16:39:26,180 [.NET TP Worker] INFO  AuthService - Starting registration process for username: user with role: Buyer
+2025-08-07 16:39:28,824 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: user
+2025-08-07 16:39:29,038 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 2
+2025-08-07 16:39:29,192 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 2 with role: Buyer
+2025-08-07 16:39:29,617 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: user with role: Buyer
+2025-08-07 16:39:29,621 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: user
+2025-08-07 17:27:50,467 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: user
+2025-08-07 17:27:50,503 [.NET TP Worker] INFO  AuthService - Login attempt for username: user from IP: Unknown
+2025-08-07 17:27:51,950 [.NET TP Worker] INFO  AuthService - Login successful for username: user, Role: Buyer, RefId: 2 from IP: Unknown
+2025-08-07 17:27:51,951 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: user
+2025-08-07 22:43:56,645 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: Error mapping types.
+
+Mapping types:
+List`1 -> ICollection`1
+System.Collections.Generic.List`1[[QuitQEcommerce.Models.CountryMaster, QuitQEcommerce, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] -> System.Collections.Generic.ICollection`1[[CountryDTO, QuitQEcommerce, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]
+AutoMapper.AutoMapperMappingException: Error mapping types.
+
+Mapping types:
+List`1 -> ICollection`1
+System.Collections.Generic.List`1[[QuitQEcommerce.Models.CountryMaster, QuitQEcommerce, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] -> System.Collections.Generic.ICollection`1[[CountryDTO, QuitQEcommerce, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]
+ ---> AutoMapper.AutoMapperMappingException: Missing type map configuration or unsupported mapping.
+
+Mapping types:
+CountryMaster -> CountryDTO
+QuitQEcommerce.Models.CountryMaster -> CountryDTO
+   at lambda_method223(Closure, CountryMaster, CountryDTO, ResolutionContext)
+   at lambda_method222(Closure, Object, ICollection`1, ResolutionContext)
+   --- End of inner exception stack trace ---
+   at lambda_method222(Closure, Object, ICollection`1, ResolutionContext)
+   at QuitQEcommerce.Services.AddressService.GetAllCountries() in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 77
+   at QuitQEcommerce.Controllers.AddressLocationController.GetAllCountries() in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 48
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)

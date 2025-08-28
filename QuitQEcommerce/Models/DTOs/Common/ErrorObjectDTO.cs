@@ -2,7 +2,7 @@
 {
     public class ErrorObjectDTO
     {
-        public int StatusCode { get; set; }
-        public string Message { get; set; } = string.Empty;
+        public int ErrorNumber { get; set; }
+        public string ErrorMessage { get; set; } = string.Empty;
     }
 }

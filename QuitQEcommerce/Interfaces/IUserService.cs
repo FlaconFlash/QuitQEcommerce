@@ -1,4 +1,6 @@
 ﻿using QuitQEcommerce.Models.DTOs.User;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -7,6 +9,6 @@ namespace QuitQEcommerce.Interfaces
         Task<UserProfileDTO> GetUserProfile(int userId);
         Task<UserProfileDTO> UpdateUserProfile(UpdateUserDTO userDTO);
         Task<bool> DeleteUser(int userId);
-        // Additional methods as needed, e.g., changing password (via Auth service), viewing orders
+        Task<ICollection<UserProfileDTO>> GetAllUsers(); // NEW: get all users
     }
 }

@@ -1,5 +1,6 @@
 ﻿// QuitQEcommerce.Interfaces/IRepositoryDB.cs
-using System.Linq; // Ensure this is present
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -9,7 +10,8 @@ namespace QuitQEcommerce.Interfaces
         Task<T> Get(K key);
         Task<T> Update(T item);
         Task<T> Delete(K key);
-        Task<ICollection<T>> GetAll(); // Keep this for compatibility if used elsewhere
-        IQueryable<T> GetQueryable(); // New method for flexible querying
+        Task<T?> Delete(object[] keyValues); // Add this new method
+        Task<ICollection<T>> GetAll();
+        IQueryable<T> GetQueryable();
     }
 }

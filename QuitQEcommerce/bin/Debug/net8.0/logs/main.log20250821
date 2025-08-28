@@ -1,0 +1,188 @@
+2025-08-21 09:59:41,525 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 09:59:41,580 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 09:59:43,654 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 09:59:43,656 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 09:59:54,053 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 09:59:54,053 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 09:59:54,131 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 09:59:54,131 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:00:21,712 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:00:21,712 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:00:21,768 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:00:21,768 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:01:32,796 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:01:32,796 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:01:32,836 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:01:32,836 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:01:34,582 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:01:34,583 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:01:34,639 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:01:34,639 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:01:34,639 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:01:34,641 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:01:34,641 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:01:34,641 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:01:55,451 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:01:55,452 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:01:55,539 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:01:55,540 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:02:09,885 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:02:09,887 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:02:09,903 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'sanjay' from IP: Unknown
+2025-08-21 10:02:10,203 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'sanjay': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-21 10:02:18,878 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:02:18,879 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:02:18,937 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:02:18,937 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:06:25,744 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:06:25,750 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:06:25,836 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:06:25,837 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:09:22,907 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-21 10:09:22,911 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-21 10:09:23,025 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-21 10:09:23,025 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-21 10:10:12,935 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 4.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 4.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:15:58,973 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 4.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 4.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:19:01,120 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 4.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 4.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:22:10,988 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: string
+2025-08-21 10:22:11,026 [.NET TP Worker] INFO  AuthService - Starting registration process for username: string with role: Buyer
+2025-08-21 10:22:11,143 [.NET TP Worker] WARN  AuthService - Registration failed: User with email 'user@example.com' already exists
+2025-08-21 10:22:11,342 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'string' or email 'user@example.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with email 'user@example.com' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 72
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 37
+2025-08-21 10:23:48,090 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 4.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 4.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:29:40,471 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 4.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 4.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:35:38,959 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 5.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 5.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 96
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 66
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 10:50:17,195 [.NET TP Worker] INFO  AuthenticationController - Seller registration attempt for username: zara
+2025-08-21 10:50:17,206 [.NET TP Worker] INFO  AuthService - Starting registration process for username: zara with role: Seller
+2025-08-21 10:50:17,652 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: zara
+2025-08-21 10:50:17,765 [.NET TP Worker] INFO  AuthService - Seller created successfully with ID: 1003
+2025-08-21 10:50:17,946 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1003 with role: Seller
+2025-08-21 10:50:18,061 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: zara with role: Seller
+2025-08-21 10:50:18,062 [.NET TP Worker] INFO  AuthenticationController - Seller registration successful for username: zara
+2025-08-21 10:51:33,144 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: raghul
+2025-08-21 10:51:33,144 [.NET TP Worker] INFO  AuthService - Starting registration process for username: raghul with role: Buyer
+2025-08-21 10:51:33,226 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: raghul
+2025-08-21 10:51:33,276 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 1004
+2025-08-21 10:51:33,308 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 1004 with role: Buyer
+2025-08-21 10:51:33,338 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: raghul with role: Buyer
+2025-08-21 10:51:33,339 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: raghul
+2025-08-21 10:51:46,186 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-21 10:51:46,187 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-21 10:51:46,231 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-21 10:51:46,232 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-21 11:02:07,516 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-21 11:02:07,523 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-21 11:02:07,806 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-21 11:02:07,807 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-21 11:07:02,853 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-21 11:07:02,858 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-21 11:07:03,031 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-21 11:07:03,031 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-21 11:24:55,719 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-21 11:24:55,745 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-21 11:24:55,973 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-21 11:24:55,975 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-21 11:28:12,420 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-21 11:28:12,442 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-21 11:28:12,682 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-21 11:28:12,683 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-21 12:02:12,882 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: Unexpected end of request content.
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at System.Text.Json.Serialization.ReadBufferState.ReadFromStreamAsync(Stream utf8Json, CancellationToken cancellationToken, Boolean fillBuffer)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsObjectAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder.BindModelAsync(ActionContext actionContext, IModelBinder modelBinder, IValueProvider valueProvider, ParameterDescriptor parameter, ModelMetadata metadata, Object value, Object container)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerBinderDelegateProvider.<>c__DisplayClass0_0.<<CreateBinderDelegate>g__Bind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-21 12:02:12,882 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: Unexpected end of request content.
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at System.Text.Json.Serialization.ReadBufferState.ReadFromStreamAsync(Stream utf8Json, CancellationToken cancellationToken, Boolean fillBuffer)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsObjectAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder.BindModelAsync(ActionContext actionContext, IModelBinder modelBinder, IValueProvider valueProvider, ParameterDescriptor parameter, ModelMetadata metadata, Object value, Object container)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerBinderDelegateProvider.<>c__DisplayClass0_0.<<CreateBinderDelegate>g__Bind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)

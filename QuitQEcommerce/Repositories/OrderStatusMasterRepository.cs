@@ -15,7 +15,7 @@ namespace QuitQEcommerce.Repositories
 
         public async Task<ICollection<OrderStatusMaster>> GetAll()
         {
-            return await _context.OrderStatusMasters.Include(os => os.StatusMaster).ToListAsync();
+            return await _context.OrderStatusMasters.ToListAsync();
         }
     }
 }

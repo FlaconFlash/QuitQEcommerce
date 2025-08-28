@@ -1,0 +1,11 @@
+2025-08-18 19:11:01,795 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: sanjay
+2025-08-18 19:11:01,837 [.NET TP Worker] INFO  AuthService - Starting registration process for username: sanjay with role: Buyer
+2025-08-18 19:11:03,359 [.NET TP Worker] WARN  AuthService - Registration failed: User with username 'sanjay' already exists
+2025-08-18 19:11:03,592 [.NET TP Worker] WARN  AuthenticationController - User registration failed: User with username 'sanjay' or email 'sanjay@gmail.com' already exists.
+QuitQEcommerce.Exceptions.UserAlreadyExistsException: User with username 'sanjay' already exists.
+   at QuitQEcommerce.Services.AuthService.Register[T](T registerDTO, String role) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 62
+   at QuitQEcommerce.Controllers.AuthenticationController.RegisterUser(RegisterUserRequestDTO registerUserDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 37
+2025-08-18 19:11:25,742 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-18 19:11:25,748 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-18 19:11:26,359 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-18 19:11:26,365 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay

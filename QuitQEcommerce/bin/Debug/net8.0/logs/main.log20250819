@@ -1,0 +1,47 @@
+2025-08-19 09:16:15,072 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-19 09:16:15,148 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-19 09:16:16,885 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-19 09:16:16,887 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-19 09:23:35,061 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-19 09:23:35,070 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-19 09:23:35,461 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-19 09:23:35,461 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-19 09:27:25,207 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-19 09:27:25,212 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-19 09:27:25,287 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'sanjay' from IP: Unknown
+2025-08-19 09:27:25,552 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'sanjay': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-19 09:27:33,890 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-19 09:27:33,891 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-19 09:27:33,981 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-19 09:27:33,981 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-19 10:05:20,600 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-19 10:05:20,631 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-19 10:05:20,845 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-19 10:05:20,846 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-19 10:06:27,666 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vasavi
+2025-08-19 10:06:27,667 [.NET TP Worker] INFO  AuthService - Login attempt for username: vasavi from IP: Unknown
+2025-08-19 10:06:27,739 [.NET TP Worker] INFO  AuthService - Login successful for username: vasavi, Role: Seller, RefId: 1002 from IP: Unknown
+2025-08-19 10:06:27,740 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vasavi
+2025-08-19 10:12:42,579 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vasavi
+2025-08-19 10:12:42,593 [.NET TP Worker] INFO  AuthService - Login attempt for username: vasavi from IP: Unknown
+2025-08-19 10:12:42,736 [.NET TP Worker] INFO  AuthService - Login successful for username: vasavi, Role: Seller, RefId: 1002 from IP: Unknown
+2025-08-19 10:12:42,737 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vasavi
+2025-08-19 10:13:14,652 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vasavi
+2025-08-19 10:13:14,652 [.NET TP Worker] INFO  AuthService - Login attempt for username: vasavi from IP: Unknown
+2025-08-19 10:13:14,756 [.NET TP Worker] INFO  AuthService - Login successful for username: vasavi, Role: Seller, RefId: 1002 from IP: Unknown
+2025-08-19 10:13:14,768 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vasavi
+2025-08-19 10:33:27,136 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: sanjay
+2025-08-19 10:33:27,143 [.NET TP Worker] INFO  AuthService - Login attempt for username: sanjay from IP: Unknown
+2025-08-19 10:33:27,303 [.NET TP Worker] INFO  AuthService - Login successful for username: sanjay, Role: Buyer, RefId: 1002 from IP: Unknown
+2025-08-19 10:33:27,305 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: sanjay
+2025-08-19 10:33:55,520 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-19 10:33:55,522 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-19 10:33:55,575 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-19 10:33:55,575 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-19 10:34:16,666 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vasavi
+2025-08-19 10:34:16,666 [.NET TP Worker] INFO  AuthService - Login attempt for username: vasavi from IP: Unknown
+2025-08-19 10:34:16,711 [.NET TP Worker] INFO  AuthService - Login successful for username: vasavi, Role: Seller, RefId: 1002 from IP: Unknown
+2025-08-19 10:34:16,711 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vasavi

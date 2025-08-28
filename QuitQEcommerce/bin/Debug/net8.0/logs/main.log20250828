@@ -1,0 +1,30 @@
+2025-08-28 09:06:27,628 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: Hari
+2025-08-28 09:06:27,668 [.NET TP Worker] INFO  AuthService - Starting registration process for username: Hari with role: Buyer
+2025-08-28 09:06:27,878 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: Hari
+2025-08-28 09:06:27,909 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 2006
+2025-08-28 09:06:28,019 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 2006 with role: Buyer
+2025-08-28 09:06:28,145 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: Hari with role: Buyer
+2025-08-28 09:06:28,147 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: Hari
+2025-08-28 09:06:41,602 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: Hari
+2025-08-28 09:06:41,606 [.NET TP Worker] INFO  AuthService - Login attempt for username: Hari from IP: Unknown
+2025-08-28 09:06:41,672 [.NET TP Worker] INFO  AuthService - Login successful for username: Hari, Role: Buyer, RefId: 2006 from IP: Unknown
+2025-08-28 09:06:41,672 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: Hari
+2025-08-28 10:31:36,636 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: Hari
+2025-08-28 10:31:36,651 [.NET TP Worker] INFO  AuthService - Login attempt for username: Hari from IP: Unknown
+2025-08-28 10:31:36,876 [.NET TP Worker] INFO  AuthService - Login successful for username: Hari, Role: Buyer, RefId: 2006 from IP: Unknown
+2025-08-28 10:31:36,878 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: Hari
+2025-08-28 11:36:07,754 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-28 11:36:07,762 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-28 11:36:07,899 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-28 11:36:07,934 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-28 11:36:07,934 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-28 11:50:50,171 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-28 11:50:50,171 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-28 11:50:50,207 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-28 11:50:50,207 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-28 11:50:51,528 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-28 11:50:51,528 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-28 11:50:51,621 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-28 11:50:51,621 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-28 11:50:51,623 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-28 11:50:51,623 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin

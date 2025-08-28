@@ -2,6 +2,9 @@
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 namespace QuitQEcommerce.Repositories
 {
     public class SellerRepository : RepositoryDB<Seller, int>, ISellerRepository
@@ -31,6 +34,12 @@ namespace QuitQEcommerce.Repositories
                             .ThenInclude(sm => sm.CountryMaster)
                 .Include(s => s.PeopleStatusMaster)
                 .FirstOrDefaultAsync(s => s.SellerId == key);
+        }
+
+        // NEW: Method to get all sellers
+        public async Task<ICollection<Seller>> GetAllSellers()
+        {
+            return await _context.Sellers.ToListAsync();
         }
     }
 }

@@ -277,5 +277,13 @@ namespace QuitQEcommerce.Services
             }
             return _mapper.Map<OrderDTO>(orderWithDetails);
         }
+
+        public async Task<Cart> GetCartItemById(int cartId)
+        {
+            var cartItem = await _cartRepository.Get(cartId);
+            if (cartItem == null)
+                throw new NoSuchEntityException($"Cart item with ID {cartId} not found.");
+            return cartItem;
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿// C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\ProductController.cs
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -7,10 +8,12 @@ using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using QuitQEcommerce.Models.DTOs;
 using QuitQEcommerce.Models.DTOs.Common;
-// Keep this using for other DTOs like ProductSearchRequestDTO, AddProductDTO etc.
 using QuitQEcommerce.Models.DTOs.Product;
-using System.Linq; // Ensure this is present for .SelectMany used in ModelState error logging
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Controllers
 {
@@ -38,13 +41,13 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Seller,Admin")] // Only sellers and admins can add products
-        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)] // Fully qualified
+        [Authorize(Roles = "Seller,Admin")]
+        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> AddProduct([FromBody] AddProductDTO productDTO)
+        public async Task<IActionResult> AddProduct([FromBody] QuitQEcommerce.Models.DTOs.Product.AddProductDTO productDTO)
         {
             if (!ModelState.IsValid)
             {
@@ -57,13 +60,8 @@ namespace QuitQEcommerce.Controllers
                 if (User.IsInRole("Seller"))
                 {
                     var tokenSellerId = GetUserIdFromToken();
-                    if (productDTO.SellerId != tokenSellerId)
-                    {
-                        _logger.LogWarning("ProductController: Seller {TokenSellerId} attempted to add product for another seller ID {RequestedSellerId}. Forbidden.", tokenSellerId, productDTO.SellerId);
-                        return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to add products for other sellers."));
-                    }
+                    productDTO.SellerId = tokenSellerId;
                 }
-
                 var newProduct = await _productService.AddProduct(productDTO);
                 _logger.LogInformation("ProductController: Product added successfully with ID: {ProductId}", newProduct.ProductId);
                 return Ok(newProduct);
@@ -77,13 +75,13 @@ namespace QuitQEcommerce.Controllers
 
         [HttpPut]
         [Authorize(Roles = "Seller,Admin")]
-        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)] // Fully qualified
+        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> UpdateProduct([FromBody] UpdateProductDTO productDTO)
+        public async Task<IActionResult> UpdateProduct([FromBody] QuitQEcommerce.Models.DTOs.Product.UpdateProductDTO productDTO)
         {
             if (!ModelState.IsValid)
             {
@@ -94,7 +92,6 @@ namespace QuitQEcommerce.Controllers
             {
                 _logger.LogInformation("ProductController: Received request to update product with ID: {ProductId}", productDTO.ProductId);
                 var existingProduct = await _productService.GetProductDetails(productDTO.ProductId);
-
                 if (User.IsInRole("Seller"))
                 {
                     var tokenSellerId = GetUserIdFromToken();
@@ -104,7 +101,6 @@ namespace QuitQEcommerce.Controllers
                         return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to update this product."));
                     }
                 }
-
                 var updatedProduct = await _productService.UpdateProduct(productDTO);
                 _logger.LogInformation("ProductController: Product updated successfully for ID: {ProductId}", updatedProduct.ProductId);
                 return Ok(updatedProduct);
@@ -134,7 +130,6 @@ namespace QuitQEcommerce.Controllers
             {
                 _logger.LogInformation("ProductController: Received request to delete product with ID: {ProductId}", productId);
                 var existingProduct = await _productService.GetProductDetails(productId);
-
                 if (User.IsInRole("Seller"))
                 {
                     var tokenSellerId = GetUserIdFromToken();
@@ -144,7 +139,6 @@ namespace QuitQEcommerce.Controllers
                         return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to delete this product."));
                     }
                 }
-
                 var result = await _productService.DeleteProduct(productId);
                 if (!result)
                 {
@@ -168,7 +162,7 @@ namespace QuitQEcommerce.Controllers
 
         [HttpGet("{productId}")]
         [AllowAnonymous]
-        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)] // Fully qualified
+        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetProductDetails(int productId)
@@ -191,13 +185,13 @@ namespace QuitQEcommerce.Controllers
             }
         }
 
-        [HttpGet("search")]
+        [HttpPost("search")]
         [AllowAnonymous]
         [ProducesResponseType(typeof(PaginatedResponseDTO<ProductSearchResponseDTO>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> SearchProducts([FromQuery] ProductSearchRequestDTO searchRequest)
+        public async Task<IActionResult> SearchProducts([FromBody] QuitQEcommerce.Models.DTOs.Product.ProductSearchRequestDTO searchRequest)
         {
             if (!ModelState.IsValid)
             {
@@ -224,13 +218,13 @@ namespace QuitQEcommerce.Controllers
 
         [HttpPost("images")]
         [Authorize(Roles = "Seller,Admin")]
-        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)] // Fully qualified
+        [ProducesResponseType(typeof(QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> AddProductImage([FromBody] AddProductImageDTO imageDTO)
+        public async Task<IActionResult> AddProductImage([FromBody] QuitQEcommerce.Models.DTOs.Product.AddProductImageDTO imageDTO)
         {
             if (!ModelState.IsValid)
             {
@@ -241,7 +235,6 @@ namespace QuitQEcommerce.Controllers
             {
                 _logger.LogInformation("ProductController: Received request to add image for product ID: {ProductId}", imageDTO.ProductId);
                 var existingProduct = await _productService.GetProductDetails(imageDTO.ProductId);
-
                 if (User.IsInRole("Seller"))
                 {
                     var tokenSellerId = GetUserIdFromToken();
@@ -251,7 +244,6 @@ namespace QuitQEcommerce.Controllers
                         return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to add images to this product."));
                     }
                 }
-
                 var updatedProductDetails = await _productService.AddProductImage(imageDTO);
                 _logger.LogInformation("ProductController: Product image added successfully for product ID: {ProductId}", updatedProductDetails.ProductId);
                 return Ok(updatedProductDetails);
@@ -279,10 +271,23 @@ namespace QuitQEcommerce.Controllers
         {
             try
             {
+                // Retrieve the image to get its associated product ID
+                var imageToDelete = await _productService.GetProductImage(imageSino);
+                if (imageToDelete == null)
+                {
+                    _logger.LogWarning("ProductController: Product image with ID {ImageSino} not found for deletion.", imageSino);
+                    return NotFound(new ErrorModel(404, "Product image not found."));
+                }
+
+                var existingProduct = await _productService.GetProductDetails(imageToDelete.ProductId);
                 if (User.IsInRole("Seller"))
                 {
-                    _logger.LogWarning("ProductController: Seller {TokenSellerId} attempted to delete product image {ImageSino}. Ownership check needs to be implemented for full security.", GetUserIdFromToken(), imageSino);
-                    return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to delete this product image without ownership verification."));
+                    var tokenSellerId = GetUserIdFromToken();
+                    if (existingProduct.SellerId != tokenSellerId)
+                    {
+                        _logger.LogWarning("ProductController: Seller {TokenSellerId} attempted to delete product image {ImageSino} from another seller's product. Forbidden.", tokenSellerId, imageSino);
+                        return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to delete this product image."));
+                    }
                 }
 
                 var result = await _productService.RemoveProductImage(imageSino);
@@ -291,6 +296,7 @@ namespace QuitQEcommerce.Controllers
                     _logger.LogWarning("ProductController: Product image with ID {ImageSino} was not deleted, possibly due to underlying issues.", imageSino);
                     return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "Failed to delete product image."));
                 }
+
                 _logger.LogInformation("ProductController: Product image deleted successfully with ID: {ImageSino}", imageSino);
                 return Ok(result);
             }

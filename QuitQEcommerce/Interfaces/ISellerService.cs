@@ -1,4 +1,6 @@
 ﻿using QuitQEcommerce.Models.DTOs.Seller;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -7,6 +9,6 @@ namespace QuitQEcommerce.Interfaces
         Task<SellerProfileDTO> GetSellerProfile(int sellerId);
         Task<SellerProfileDTO> UpdateSellerProfile(UpdateSellerDTO sellerDTO);
         Task<bool> DeleteSeller(int sellerId);
-        // Additional methods as needed
+        Task<ICollection<SellerProfileDTO>> GetAllSellers(); // NEW: get all sellers
     }
 }

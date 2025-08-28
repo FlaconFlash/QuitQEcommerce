@@ -1,4 +1,6 @@
 ﻿using QuitQEcommerce.Models.DTOs.Order;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -7,6 +9,9 @@ namespace QuitQEcommerce.Interfaces
         Task<OrderDTO> GetOrderDetails(int orderId);
         Task<ICollection<OrderDTO>> GetOrdersByUserId(int userId);
         Task<OrderDTO> UpdateOrderStatus(UpdateOrderStatusDTO updateStatusDTO);
-        // Cancel order, return order, etc.
+        Task<OrderDTO> CancelOrder(int orderId, int userId, string userRole);
+
+        // NEW: Method to get orders for a specific seller
+        Task<ICollection<OrderDTO>> GetOrdersBySellerId(int sellerId);
     }
 }

@@ -10,7 +10,7 @@ namespace QuitQEcommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")] // Typically, only admins should manage status masters
+    [Authorize(Roles = "Admin")]
     public class StatusMasterController : ControllerBase
     {
         private readonly IStatusService _statusService;
@@ -118,6 +118,31 @@ namespace QuitQEcommerce.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "An unexpected error occurred while getting all order statuses.");
+                return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
+            }
+        }
+
+        // NEW: Public endpoint for product statuses, allows all users to access status names.
+        [HttpGet("products/public")]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ICollection<StatusDTO>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetProductStatusesPublic()
+        {
+            try
+            {
+                var statuses = await _statusService.GetAllProductStatusMasters();
+                return Ok(statuses);
+            }
+            catch (NoEntriesInCollectionException neice)
+            {
+                _logger.LogInformation(neice, "No product statuses found.");
+                return NotFound(new ErrorModel(404, neice.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An unexpected error occurred while getting product statuses.");
                 return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
             }
         }

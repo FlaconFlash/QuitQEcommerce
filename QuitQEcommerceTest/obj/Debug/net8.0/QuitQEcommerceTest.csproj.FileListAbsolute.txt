@@ -161,3 +161,6 @@ C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcomm
 C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\obj\Debug\net8.0\QuitQEcommerceTest.pdb
 C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\obj\Debug\net8.0\QuitQEcommerceTest.genruntimeconfig.cache
 C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\obj\Debug\net8.0\ref\QuitQEcommerceTest.dll
+C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\obj\Debug\net8.0\QuitQEcommerceTest.sourcelink.json
+C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\bin\Debug\net8.0\log4net.config
+C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerceTest\bin\Debug\net8.0\log4net.dll

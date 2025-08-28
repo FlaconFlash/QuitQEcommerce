@@ -1,4 +1,4 @@
-﻿// QuitQEcommerce.Controllers/SellerController.cs
+﻿// QuitQEcommerce/Controllers/SellerController.cs
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +8,10 @@ using QuitQEcommerce.Models.DTOs.Seller;
 using System.Security.Claims;
 using QuitQEcommerce.Models;
 using Microsoft.Extensions.Logging;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
+using System;
 
 namespace QuitQEcommerce.Controllers
 {
@@ -48,6 +52,29 @@ namespace QuitQEcommerce.Controllers
                 return int.Parse(userIdClaim.Value);
             }
             return -1;
+        }
+
+        [HttpGet("all")]
+        [Authorize(Roles = "Admin")]
+        [ProducesResponseType(typeof(ICollection<SellerProfileDTO>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetAllSellers()
+        {
+            try
+            {
+                var sellers = await _sellerService.GetAllSellers();
+                return Ok(sellers);
+            }
+            catch (NoEntriesInCollectionException neice)
+            {
+                _logger.LogInformation(neice, "No sellers found.");
+                return NotFound(new ErrorModel(404, neice.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An unexpected error occurred while getting all sellers.");
+                return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
+            }
         }
 
 
@@ -171,7 +198,7 @@ namespace QuitQEcommerce.Controllers
 
                 if (role == "Admin")
                 {
-                    _logger.LogInformation("Admin user {AdminId} attempting to delete seller profile for ID {SellerId}.", GetUserIdFromTokenForLogging(), sellerId);
+                    _logger.LogInformation("Admin user {AdminId} attempting to delete seller profile for ID {SellerId}.", tokenSellerId, sellerId);
                 }
                 else if (role == "Seller")
                 {

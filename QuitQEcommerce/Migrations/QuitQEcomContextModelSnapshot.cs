@@ -294,9 +294,6 @@ namespace QuitQEcommerce.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StatusId"));
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
                     b.Property<string>("StatusName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -304,45 +301,37 @@ namespace QuitQEcommerce.Migrations
 
                     b.HasKey("StatusId");
 
-                    b.HasIndex("Status");
-
                     b.ToTable("OrderStatusMasters");
 
                     b.HasData(
                         new
                         {
                             StatusId = 1,
-                            Status = 3,
                             StatusName = "Pending"
                         },
                         new
                         {
                             StatusId = 2,
-                            Status = 1,
                             StatusName = "Processing"
                         },
                         new
                         {
                             StatusId = 3,
-                            Status = 1,
                             StatusName = "Shipped"
                         },
                         new
                         {
                             StatusId = 4,
-                            Status = 1,
                             StatusName = "Delivered"
                         },
                         new
                         {
                             StatusId = 5,
-                            Status = 2,
                             StatusName = "Cancelled"
                         },
                         new
                         {
                             StatusId = 6,
-                            Status = 2,
                             StatusName = "Returned"
                         });
                 });
@@ -859,17 +848,6 @@ namespace QuitQEcommerce.Migrations
                     b.Navigation("Order");
 
                     b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("QuitQEcommerce.Models.OrderStatusMaster", b =>
-                {
-                    b.HasOne("QuitQEcommerce.Models.StatusMaster", "StatusMaster")
-                        .WithMany()
-                        .HasForeignKey("Status")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("StatusMaster");
                 });
 
             modelBuilder.Entity("QuitQEcommerce.Models.PeopleStatusMaster", b =>

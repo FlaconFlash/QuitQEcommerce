@@ -1,5 +1,7 @@
-﻿using QuitQEcommerce.Models.DTOs.Cart;
+﻿using QuitQEcommerce.Models;
+using QuitQEcommerce.Models.DTOs.Cart;
 using QuitQEcommerce.Models.DTOs.Order;
+
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -10,5 +12,6 @@ namespace QuitQEcommerce.Interfaces
         Task<bool> RemoveFromCart(int cartId);
         Task<CartDTO> GetUserCart(int userId);
         Task<OrderDTO> Checkout(CheckoutDTO checkoutDTO);
+        Task<Cart> GetCartItemById(int cartId);
     }
 }

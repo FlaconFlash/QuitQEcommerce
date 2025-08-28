@@ -2,6 +2,8 @@
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace QuitQEcommerce.Repositories
 {
@@ -33,6 +35,12 @@ namespace QuitQEcommerce.Repositories
                             .ThenInclude(sm => sm.CountryMaster)
                 .Include(u => u.PeopleStatusMaster)
                 .FirstOrDefaultAsync(u => u.UserId == key);
+        }
+
+        // NEW: Method to get all users for the admin dashboard
+        public async Task<ICollection<User>> GetAllUsers()
+        {
+            return await _context.Users.ToListAsync();
         }
     }
 }

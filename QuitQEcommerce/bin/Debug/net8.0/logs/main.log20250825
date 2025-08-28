@@ -1,0 +1,182 @@
+2025-08-25 10:52:57,456 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 10:52:57,487 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 10:52:58,857 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 10:52:58,859 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 14:30:50,846 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: Unexpected end of request content.
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at System.Text.Json.Serialization.ReadBufferState.ReadFromStreamAsync(Stream utf8Json, CancellationToken cancellationToken, Boolean fillBuffer)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsObjectAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder.BindModelAsync(ActionContext actionContext, IModelBinder modelBinder, IValueProvider valueProvider, ParameterDescriptor parameter, ModelMetadata metadata, Object value, Object container)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerBinderDelegateProvider.<>c__DisplayClass0_0.<<CreateBinderDelegate>g__Bind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-25 14:30:50,846 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: Unexpected end of request content.
+Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpRequestStream.ReadAsyncInternal(Memory`1 destination, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at System.Text.Json.Serialization.ReadBufferState.ReadFromStreamAsync(Stream utf8Json, CancellationToken cancellationToken, Boolean fillBuffer)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.DeserializeAsObjectAsync(Stream utf8Json, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonInputFormatter.ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+   at Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder.BindModelAsync(ActionContext actionContext, IModelBinder modelBinder, IValueProvider valueProvider, ParameterDescriptor parameter, ModelMetadata metadata, Object value, Object container)
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerBinderDelegateProvider.<>c__DisplayClass0_0.<<CreateBinderDelegate>g__Bind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-08-25 14:31:20,375 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:31:20,380 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:31:20,513 [.NET TP Worker] ERROR AuthService - User details not found for RefId: 1003. Cannot generate a valid token with role claims.
+2025-08-25 14:31:20,680 [.NET TP Worker] ERROR AuthenticationController - An unexpected error occurred during login for username 'admin'.
+System.Exception: User details not found. Please contact support.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 227
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:31:22,356 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:31:22,357 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:31:22,426 [.NET TP Worker] ERROR AuthService - User details not found for RefId: 1003. Cannot generate a valid token with role claims.
+2025-08-25 14:31:22,743 [.NET TP Worker] ERROR AuthenticationController - An unexpected error occurred during login for username 'admin'.
+System.Exception: User details not found. Please contact support.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 227
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:31:36,657 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:31:36,657 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:31:36,673 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'admin' from IP: Unknown
+2025-08-25 14:31:36,811 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'admin': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 210
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:31:38,386 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:31:38,387 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:31:38,401 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'admin' from IP: Unknown
+2025-08-25 14:31:38,536 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'admin': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 210
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:31:50,062 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:31:50,062 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:31:50,087 [.NET TP Worker] ERROR AuthService - User details not found for RefId: 1003. Cannot generate a valid token with role claims.
+2025-08-25 14:31:50,188 [.NET TP Worker] ERROR AuthenticationController - An unexpected error occurred during login for username 'admin'.
+System.Exception: User details not found. Please contact support.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 227
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:32:00,685 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 14:32:00,685 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 14:32:00,847 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 14:32:00,848 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 14:33:05,771 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:33:05,772 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:33:05,796 [.NET TP Worker] ERROR AuthService - User details not found for RefId: 1003. Cannot generate a valid token with role claims.
+2025-08-25 14:33:05,913 [.NET TP Worker] ERROR AuthenticationController - An unexpected error occurred during login for username 'admin'.
+System.Exception: User details not found. Please contact support.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 227
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 14:36:42,857 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 14:36:42,886 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 14:36:44,124 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-25 14:36:44,184 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-25 14:36:44,185 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-25 14:37:13,938 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 14:37:13,938 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 14:37:14,019 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 14:37:14,019 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 14:37:34,366 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: raghul
+2025-08-25 14:37:34,366 [.NET TP Worker] INFO  AuthService - Login attempt for username: raghul from IP: Unknown
+2025-08-25 14:37:34,420 [.NET TP Worker] INFO  AuthService - Login successful for username: raghul, Role: Buyer, RefId: 1004 from IP: Unknown
+2025-08-25 14:37:34,421 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: raghul
+2025-08-25 14:37:58,772 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 14:37:58,773 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 14:37:58,815 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 14:37:58,815 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 15:22:10,218 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 15:22:10,289 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 15:22:10,719 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 15:22:10,722 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 15:28:02,441 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 15:28:02,455 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 15:28:02,756 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 15:28:02,758 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 15:38:58,106 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 15:38:58,146 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 15:38:59,774 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 15:38:59,776 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 15:50:03,188 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 15:50:03,217 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 15:50:04,483 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 15:50:04,485 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 17:49:16,801 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 17:49:16,901 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 17:49:17,407 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 17:49:17,410 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 17:49:31,767 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: boat
+2025-08-25 17:49:31,769 [.NET TP Worker] INFO  AuthService - Login attempt for username: boat from IP: Unknown
+2025-08-25 17:49:31,833 [.NET TP Worker] INFO  AuthService - Login successful for username: boat, Role: Seller, RefId: 1005 from IP: Unknown
+2025-08-25 17:49:31,835 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: boat
+2025-08-25 18:02:54,606 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 18:02:54,637 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 18:02:54,919 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 18:02:54,921 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 18:22:07,674 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 18:22:07,696 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 18:22:07,881 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 18:22:07,884 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 20:12:35,896 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 20:12:35,926 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 20:12:37,492 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 20:12:37,494 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 20:13:09,198 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 20:13:09,199 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 20:13:09,242 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-25 20:13:09,262 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-25 20:13:09,263 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-25 20:27:12,761 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: user
+2025-08-25 20:27:12,767 [.NET TP Worker] INFO  AuthService - Login attempt for username: user from IP: Unknown
+2025-08-25 20:27:12,801 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'user' from IP: Unknown
+2025-08-25 20:27:12,989 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'user': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 20:27:15,950 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: user
+2025-08-25 20:27:15,951 [.NET TP Worker] INFO  AuthService - Login attempt for username: user from IP: Unknown
+2025-08-25 20:27:15,960 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'user' from IP: Unknown
+2025-08-25 20:27:16,037 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'user': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 241
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 129
+2025-08-25 20:27:27,165 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 20:27:27,166 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 20:27:27,220 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 20:27:27,221 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 20:34:15,760 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 20:34:15,772 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 20:34:15,939 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 20:34:15,941 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 20:35:24,655 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 20:35:24,655 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 20:35:24,686 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-25 20:35:24,699 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-25 20:35:24,700 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-25 20:39:38,886 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 20:39:38,890 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 20:39:38,936 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 20:39:38,936 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22
+2025-08-25 20:44:16,776 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-08-25 20:44:16,798 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-08-25 20:44:16,911 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-08-25 20:44:16,957 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-08-25 20:44:16,959 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-08-25 21:09:30,645 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: vishal22
+2025-08-25 21:09:30,668 [.NET TP Worker] INFO  AuthService - Login attempt for username: vishal22 from IP: Unknown
+2025-08-25 21:09:30,786 [.NET TP Worker] INFO  AuthService - Login successful for username: vishal22, Role: Buyer, RefId: 1005 from IP: Unknown
+2025-08-25 21:09:30,787 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: vishal22

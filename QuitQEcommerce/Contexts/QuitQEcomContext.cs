@@ -1,8 +1,5 @@
-﻿
-using Microsoft.EntityFrameworkCore;
-using QuitQEcommerce.Models; 
-
-
+﻿using Microsoft.EntityFrameworkCore;
+using QuitQEcommerce.Models;
 
 namespace QuitQEcommerce.Contexts
 {
@@ -54,11 +51,12 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(prs => prs.Status)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<OrderStatusMaster>()
-                .HasOne(os => os.StatusMaster)
-                .WithMany()
-                .HasForeignKey(os => os.Status)
-                .OnDelete(DeleteBehavior.Restrict);
+            // Removed the incorrect relationship configuration for OrderStatusMaster
+            // modelBuilder.Entity<OrderStatusMaster>()
+            //     .HasOne(os => os.StatusMaster)
+            //     .WithMany()
+            //     .HasForeignKey(os => os.Status)
+            //     .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<CountryMaster>()
                 .HasOne(c => c.StatusMaster)
@@ -291,13 +289,14 @@ namespace QuitQEcommerce.Contexts
                 new ProductStatusMaster { StatusId = 3, StatusName = "Discontinued", Status = 2 }
             );
 
+            // Corrected Seed Data for OrderStatusMaster (removed the redundant 'Status' property)
             modelBuilder.Entity<OrderStatusMaster>().HasData(
-                new OrderStatusMaster { StatusId = 1, StatusName = "Pending", Status = 3 },
-                new OrderStatusMaster { StatusId = 2, StatusName = "Processing", Status = 1 },
-                new OrderStatusMaster { StatusId = 3, StatusName = "Shipped", Status = 1 },
-                new OrderStatusMaster { StatusId = 4, StatusName = "Delivered", Status = 1 },
-                new OrderStatusMaster { StatusId = 5, StatusName = "Cancelled", Status = 2 },
-                new OrderStatusMaster { StatusId = 6, StatusName = "Returned", Status = 2 }
+                new OrderStatusMaster { StatusId = 1, StatusName = "Pending" },
+                new OrderStatusMaster { StatusId = 2, StatusName = "Processing" },
+                new OrderStatusMaster { StatusId = 3, StatusName = "Shipped" },
+                new OrderStatusMaster { StatusId = 4, StatusName = "Delivered" },
+                new OrderStatusMaster { StatusId = 5, StatusName = "Cancelled" },
+                new OrderStatusMaster { StatusId = 6, StatusName = "Returned" }
             );
 
             // Important: Call the base method to ensure inherited configurations are applied

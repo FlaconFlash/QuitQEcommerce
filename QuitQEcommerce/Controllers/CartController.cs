@@ -12,13 +12,14 @@ namespace QuitQEcommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "User")] // Only authenticated users can access cart functionality
+    [Authorize(Roles = "User,Buyer")]
     public class CartController : ControllerBase
     {
         private readonly ICartService _cartService;
         private readonly ILogger<CartController> _logger;
+        private readonly IOrderService _orderService; // Added IOrderService
 
-        public CartController(ICartService cartService, ILogger<CartController> logger)
+        public CartController(ICartService cartService, ILogger<CartController> logger, IOrderService orderService)
         {
             _cartService = cartService;
             _logger = logger;
@@ -82,44 +83,37 @@ namespace QuitQEcommerce.Controllers
             }
         }
 
-        [HttpGet("{userId}")]
+        [HttpGet]
         [ProducesResponseType(typeof(CartDTO), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)] // Cart empty or user not found
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> GetUserCart(int userId)
+        public async Task<IActionResult> GetUserCart()
         {
             try
             {
                 var tokenUserId = GetUserIdFromToken();
-                if (tokenUserId != userId)
-                {
-                    _logger.LogWarning("User {TokenUserId} attempted to view another user's cart {RequestedUserId}.", tokenUserId, userId);
-                    return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to view another user's cart."));
-                }
-
-                var cart = await _cartService.GetUserCart(userId);
+                var cart = await _cartService.GetUserCart(tokenUserId);
                 return Ok(cart);
             }
             catch (NoSuchEntityException nsee)
             {
-                _logger.LogWarning(nsee, "User with ID {UserId} not found when getting cart.", userId);
+                _logger.LogWarning(nsee, "User with ID {UserId} not found when getting cart.", nsee.Message);
                 return NotFound(new ErrorModel(404, nsee.Message));
             }
             catch (NoEntriesInCollectionException neice)
             {
-                _logger.LogInformation(neice, "Cart is empty for user ID {UserId}.", userId);
-                return NotFound(new ErrorModel(404, neice.Message)); // Return 404 if cart is empty, or 200 with empty cart based on preference
+                _logger.LogInformation(neice, "Cart is empty for user ID.");
+                return NotFound(new ErrorModel(404, neice.Message));
             }
             catch (Exceptions.UnauthorizedAccessException uae)
             {
-                _logger.LogError(uae, "Authorization error during GetUserCart for user ID {UserId}.", userId);
+                _logger.LogError(uae, "Authorization error during GetUserCart.");
                 return StatusCode(StatusCodes.Status401Unauthorized, new ErrorModel(401, uae.Message));
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An unexpected error occurred during GetUserCart for user ID {UserId}.", userId);
+                _logger.LogError(ex, "An unexpected error occurred during GetUserCart.");
                 return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "An unexpected error occurred. Please try again later."));
             }
         }
@@ -128,24 +122,23 @@ namespace QuitQEcommerce.Controllers
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] // If cart item doesn't belong to user
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> RemoveFromCart(int cartId)
         {
             try
             {
-                // To ensure user only deletes their own cart item, you'd need to fetch the cart item first
-                // and check its UserId against the token's UserId.
-                // This requires an additional service call or repo method to get Cart by CartId and UserId.
-                // For simplicity here, assuming the service handles internal ownership check or admin access.
-                // A more robust implementation would be:
-                // var cartItem = await _cartService.GetCartItemById(cartId); // Needs to exist
-                // if (cartItem.UserId != GetUserIdFromToken()) return Forbid();
+                var tokenUserId = GetUserIdFromToken();
+                var cartItem = await _cartService.GetCartItemById(cartId);
+                if (cartItem == null)
+                    return NotFound(new ErrorModel(404, "Cart item not found."));
+                if (cartItem.UserId != tokenUserId)
+                    return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to remove this cart item."));
 
                 var result = await _cartService.RemoveFromCart(cartId);
                 if (!result)
                 {
-                    _logger.LogWarning("Cart item with ID {CartId} was not removed, possibly due to underlying issues.", cartId);
+                    _logger.LogWarning("Cart item with ID {CartId} was not removed.", cartId);
                     return StatusCode(StatusCodes.Status500InternalServerError, new ErrorModel(500, "Failed to remove item from cart."));
                 }
                 return Ok(result);
@@ -165,10 +158,10 @@ namespace QuitQEcommerce.Controllers
         [HttpPut("update")]
         [ProducesResponseType(typeof(CartItemDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)] // Cart item or product not found
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)] // Out of stock
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] // If cart item doesn't belong to user
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> UpdateCartItemQuantity([FromBody] UpdateCartItemDTO updateCartDTO)
         {
@@ -178,9 +171,12 @@ namespace QuitQEcommerce.Controllers
             }
             try
             {
-                // Similar to remove, you'd need to verify ownership first.
-                // var cartItem = await _cartService.GetCartItemById(updateCartDTO.CartId); // Needs to exist and expose UserId
-                // if (cartItem.UserId != GetUserIdFromToken()) return Forbid();
+                var tokenUserId = GetUserIdFromToken();
+                var cartItem = await _cartService.GetCartItemById(updateCartDTO.CartId);
+                if (cartItem == null)
+                    return NotFound(new ErrorModel(404, "Cart item not found."));
+                if (cartItem.UserId != tokenUserId)
+                    return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to update this cart item."));
 
                 var updatedCartItem = await _cartService.UpdateCartItemQuantity(updateCartDTO);
                 return Ok(updatedCartItem);
@@ -212,8 +208,8 @@ namespace QuitQEcommerce.Controllers
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)] // User, address, or empty cart
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)] // Out of stock
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Checkout([FromBody] CheckoutDTO checkoutDTO)
         {
@@ -224,11 +220,7 @@ namespace QuitQEcommerce.Controllers
             try
             {
                 var tokenUserId = GetUserIdFromToken();
-                if (tokenUserId != checkoutDTO.UserId)
-                {
-                    _logger.LogWarning("User {TokenUserId} attempted to checkout for another user {RequestedUserId}.", tokenUserId, checkoutDTO.UserId);
-                    return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, "You are not authorized to checkout for another user."));
-                }
+                checkoutDTO.UserId = tokenUserId; // Always use the user ID from the token
 
                 var order = await _cartService.Checkout(checkoutDTO);
                 return Ok(order);
@@ -241,7 +233,7 @@ namespace QuitQEcommerce.Controllers
             catch (NoEntriesInCollectionException neice)
             {
                 _logger.LogWarning(neice, "Cart is empty during checkout for user ID {UserId}.", checkoutDTO.UserId);
-                return Conflict(new ErrorModel(409, neice.Message)); // Conflict if cart is empty
+                return Conflict(new ErrorModel(409, neice.Message));
             }
             catch (ProductNotFoundException pnfe)
             {
