@@ -36,7 +36,6 @@ namespace QuitQEcommerce.Repositories
                 .FirstOrDefaultAsync(s => s.SellerId == key);
         }
 
-        // NEW: Method to get all sellers
         public async Task<ICollection<Seller>> GetAllSellers()
         {
             return await _context.Sellers.ToListAsync();

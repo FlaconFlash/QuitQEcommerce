@@ -8,7 +8,6 @@ function ProductList() {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
-    // UPDATED: pageSize changed to 8 for a clean 4-column grid layout
     const [pagination, setPagination] = useState({ pageNumber: 1, pageSize: 8, totalCount: 0 });
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState(null);
@@ -42,7 +41,12 @@ function ProductList() {
             setPagination({ ...pagination, pageNumber: response.data.pageNumber, totalCount: response.data.totalCount });
         } catch (err) {
             console.error("Failed to fetch products:", err);
-            setError("Failed to load products. Please try again.");
+            // Handle 404 gracefully as "no products found"
+            if (err.response && err.response.status === 404) {
+                setProducts([]);
+            } else {
+                setError("Failed to load products. Please try again.");
+            }
         } finally {
             setLoading(false);
         }
@@ -67,9 +71,7 @@ function ProductList() {
     return (
         <div className="container">
             <h1 className="my-4 text-center">Product Catalog</h1>
-
             <div className="row">
-                {/* Filter Sidebar */}
                 <div className="col-md-2">
                     <div className="card p-3 mb-4">
                         <h5>Filters</h5>
@@ -120,8 +122,6 @@ function ProductList() {
                         </div>
                     </div>
                 </div>
-
-                {/* Main Content Area */}
                 <div className="col-md-10">
                     <form onSubmit={handleSearch} className="d-flex mb-4">
                         <input
@@ -135,12 +135,11 @@ function ProductList() {
                     </form>
                     {loading && <div className="text-center">Loading...</div>}
                     {error && <div className="alert alert-danger">{error}</div>}
-                    {!loading && products.length === 0 && <div className="text-center">No products found.</div>}
+                    {!loading && products.length === 0 && <div className="text-center">No products found for your search.</div>}
                     <div className="row">
                         {products.map(product => (
-                            // UPDATED: Changed from col-md-4 to col-md-3 for a 4-column layout on larger screens
                             <div key={product.productId} className="col-6 col-md-3 mb-4">
-                                <div className="card h-100 text-center">
+                                <Link href={`/products/${product.productId}`} className="card h-100 text-center text-decoration-none text-dark">
                                     {product.thumbnailImage && (
                                         <img
                                             src={product.thumbnailImage}
@@ -149,16 +148,14 @@ function ProductList() {
                                             style={{ height: '200px', objectFit: 'contain', padding: '10px' }}
                                         />
                                     )}
-                                    <div className="card-body">
+                                    <div className="card-body d-flex flex-column">
                                         <h5 className="card-title">{product.productName}</h5>
-                                        <p className="card-text"><strong>Price:</strong> ₹{product.price}</p>
-                                        <Link href={`/products/${product.productId}`} className="btn btn-info mt-auto">View Details</Link>
+                                        <h4 className="mt-auto text-info">₹{product.price.toFixed(2)}</h4>
                                     </div>
-                                </div>
+                                </Link>
                             </div>
                         ))}
                     </div>
-                    {/* Pagination */}
                     <nav className="d-flex justify-content-center">
                         <ul className="pagination">
                             <li className={`page-item ${pagination.pageNumber === 1 ? 'disabled' : ''}`}>

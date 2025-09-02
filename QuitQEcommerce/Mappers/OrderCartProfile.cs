@@ -11,7 +11,6 @@ namespace QuitQEcommerce.Mappers
     {
         public OrderCartProfile()
         {
-            // Cart Mappings
             CreateMap<Cart, AddToCartDTO>().ReverseMap();
             CreateMap<Cart, UpdateCartItemDTO>().ReverseMap();
 
@@ -34,8 +33,6 @@ namespace QuitQEcommerce.Mappers
                 }).ToList() : new List<OrderItemDTO>()))
                 .ForMember(dest => dest.TotalAmount, opt => opt.MapFrom(src => src.CartDetails != null ? src.CartDetails.Sum(cd => cd.Quantity * cd.Price) : 0.0));
 
-
-            // Order Mappings
             CreateMap<Order, OrderDTO>()
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User != null ? src.User.UserName : string.Empty))
                 .ForMember(dest => dest.ShippingAddressDetails, opt => opt.MapFrom(src =>
@@ -45,15 +42,12 @@ namespace QuitQEcommerce.Mappers
                 .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.OrderDetails))
                 .ForMember(dest => dest.TotalAmount, opt => opt.MapFrom(src => src.OrderDetails != null ? src.OrderDetails.Sum(od => od.Quantity * od.Price) : 0.0));
 
-            // Corrected mapping to be more explicit
             CreateMap<OrderDetails, OrderItemDTO>()
                 .ForMember(dest => dest.ProductId, opt => opt.MapFrom(src => src.ProductId))
                 .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product != null ? src.Product.ProductName : string.Empty))
                 .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity))
                 .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.Price))
-                // The Subtotal property should be calculated, not directly mapped
                 .ForMember(dest => dest.Subtotal, opt => opt.MapFrom(src => src.Quantity * src.Price))
-                // This is the crucial fix that ensures SellerId is mapped correctly from the nested Product entity
                 .ForMember(dest => dest.SellerId, opt => opt.MapFrom(src => src.Product != null ? src.Product.SellerId : 0));
 
             CreateMap<UpdateOrderStatusDTO, Order>().ReverseMap();

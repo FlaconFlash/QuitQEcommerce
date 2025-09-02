@@ -27,14 +27,13 @@ using System.Security.Claims;
 using System.Collections.Generic;
 
 var builder = WebApplication.CreateBuilder(args);
-// Configure log4net
+
 log4net.Config.XmlConfigurator.Configure(new FileInfo("log4net.config"));
 try
 {
-    // Configuring DbContext
+
     builder.Services.AddDbContext<QuitQEcomContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("QuitQEcomConnection")));
-    // Configuring JWT Authentication
     builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -56,11 +55,11 @@ try
         options.Filters.Add<CustomExceptionFilter>();
     });
     builder.Services.AddEndpointsApiExplorer();
-    // Configuring Swagger for JWT Authorization
+ 
     builder.Services.AddSwaggerGen(option =>
     {
         option.SwaggerDoc("v1", new OpenApiInfo { Title = "QuitQ E-commerce API", Version = "v1" });
-        // Security scheme for JWT authentication
+
         option.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
         {
             In = ParameterLocation.Header,
@@ -70,7 +69,7 @@ try
             BearerFormat = "JWT",
             Scheme = "Bearer"
         });
-        //Global security to all endpoints
+
         option.AddSecurityRequirement(new OpenApiSecurityRequirement
         {
             {
@@ -86,9 +85,8 @@ try
             }
         });
     });
-    // Configuring AutoMapper
+
     builder.Services.AddAutoMapper(Assembly.GetExecutingAssembly());
-    // Register Repositories for Dependency Injection
     builder.Services.AddScoped(typeof(IRepositoryDB<,>), typeof(RepositoryDB<,>));
     builder.Services.AddScoped<IAuthUserRepository, AuthUserRepository>();
     builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -108,7 +106,6 @@ try
     builder.Services.AddScoped<IProductStatusMasterRepository, ProductStatusMasterRepository>();
     builder.Services.AddScoped<IOrderStatusMasterRepository, OrderStatusMasterRepository>();
     builder.Services.AddScoped<IProductImagesRepository, ProductImagesRepository>();
-    // Register Services for Dependency Injection
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<ITokenService, TokenService>();
     builder.Services.AddScoped<IUserService, UserService>();
@@ -120,27 +117,19 @@ try
     builder.Services.AddScoped<IAddressService, AddressService>();
     builder.Services.AddScoped<IStatusService, StatusService>();
     var app = builder.Build();
-    // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
     {
-        // Enables the Swagger JSON endpoint
         app.UseSwagger();
-        // Configures the Swagger UI HTML page
         app.UseSwaggerUI(c =>
         {
             c.SwaggerEndpoint("/swagger/v1/swagger.json", "QuitQ E-commerce API v1");
         });
     }
-    // Redirects HTTP requests to HTTPS
     app.UseHttpsRedirection();
     app.UseCors("DefaultCORS");
-    // Adds authentication middleware to the pipeline. Must be before UseAuthorization.
     app.UseAuthentication();
-    // Adds authorization middleware to the pipeline.
     app.UseAuthorization();
-    // Maps controller action methods to incoming HTTP requests.
     app.MapControllers();
-    // Runs the application.
     app.Run();
 }
 catch (Exception ex)

@@ -13,6 +13,5 @@ namespace QuitQEcommerce.Models
         [StringLength(50)]
         public string StatusName { get; set; } = string.Empty;
 
-        // The redundant foreign key to StatusMaster has been removed.
     }
 }

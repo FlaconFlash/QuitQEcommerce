@@ -37,42 +37,36 @@ namespace QuitQEcommerce.Services
 
         public async Task<bool> DeleteUser(int userId)
         {
-            // First, retrieve the user to be deleted.
             var user = await _userRepository.Get(userId);
             if (user == null)
             {
                 throw new NoSuchEntityException($"User with ID {userId} not found.");
             }
 
-            // Step 1: Delete associated Cart items
             var carts = await _cartRepository.GetCartByUserId(userId);
             foreach (var cart in carts)
             {
                 await _cartRepository.Delete(cart.CartId);
             }
 
-            // Step 2: Delete associated Orders
             var orders = await _orderRepository.GetOrdersByUserId(userId);
             foreach (var order in orders)
             {
                 await _orderRepository.Delete(order.OrderId);
             }
 
-            //deleteting the user
             var userRoles = await _userRoleRepository.GetQueryable().Where(ur => ur.UserId == userId).ToListAsync();
             foreach (var userRole in userRoles)
             {
                 await _userRoleRepository.Delete(new object[] { userRole.UserId, userRole.RoleId });
             }
 
-            // Step 4: Delete the AuthUser entry
             var authUser = await _authUserRepository.GetQueryable().FirstOrDefaultAsync(au => au.RefId == userId);
             if (authUser != null)
             {
                 await _authUserRepository.Delete(authUser.Username);
             }
 
-            // Step 5: Finally, delete the User record
             var deletedUser = await _userRepository.Delete(userId);
             if (deletedUser == null)
             {
@@ -100,7 +94,6 @@ namespace QuitQEcommerce.Services
                 throw new NoSuchEntityException($"User with ID {userDTO.UserId} not found.");
             }
 
-            // Map DTO to existing entity, only updating non-null properties
             _mapper.Map(userDTO, user);
 
             var updatedUser = await _userRepository.Update(user);
@@ -111,7 +104,6 @@ namespace QuitQEcommerce.Services
             return _mapper.Map<UserProfileDTO>(updatedUser);
         }
 
-        // NEW: Implementation for getting all users
         public async Task<ICollection<UserProfileDTO>> GetAllUsers()
         {
             var users = await _userRepository.GetAllUsers();

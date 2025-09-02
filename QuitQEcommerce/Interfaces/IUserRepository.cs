@@ -8,6 +8,6 @@ namespace QuitQEcommerce.Interfaces
     {
         Task<User?> GetUserByEmail(string email);
         Task<User?> GetUserByUsername(string username);
-        Task<ICollection<User>> GetAllUsers(); // NEW: method to get all users
+        Task<ICollection<User>> GetAllUsers();
     }
 }

@@ -1,5 +1,4 @@
-﻿// QuitQEcommerce/Repositories/OrderRepository.cs
-using QuitQEcommerce.Contexts;
+﻿using QuitQEcommerce.Contexts;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using Microsoft.EntityFrameworkCore;
@@ -46,7 +45,6 @@ namespace QuitQEcommerce.Repositories
                 .FirstOrDefaultAsync();
         }
 
-        // NEW: Method to get all orders for a specific seller
         public async Task<ICollection<Order>> GetOrdersBySellerId(int sellerId)
         {
             return await _context.Orders

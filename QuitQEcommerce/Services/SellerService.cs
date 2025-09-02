@@ -1,5 +1,4 @@
-﻿// QuitQEcommerce/Services/SellerService.cs
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;

@@ -1,5 +1,4 @@
-﻿// QuitQEcommerce.Controllers/AuthenticationController.cs
-using log4net;
+﻿using log4net;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

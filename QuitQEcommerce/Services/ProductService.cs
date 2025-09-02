@@ -1,5 +1,4 @@
-﻿// C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\ProductService.cs
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.Extensions.Logging;
 using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
@@ -121,7 +120,6 @@ namespace QuitQEcommerce.Services
             var addedImage = await _productImagesRepository.Add(productImage);
             if (addedImage == null)
             {
-                // This check is crucial for catching repository failures
                 _logger.LogError("ProductService: Failed to add product image for product ID: {ProductId}. Repository returned null.", imageDTO.ProductId);
                 throw new Exception("Failed to add product image.");
             }

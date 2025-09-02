@@ -11,7 +11,5 @@ namespace QuitQEcommerce.Repositories
         {
             _context = context;
         }
-
-        // Specific methods can be added here if needed, but generic methods from base are usually sufficient for AuthUser.
     }
 }

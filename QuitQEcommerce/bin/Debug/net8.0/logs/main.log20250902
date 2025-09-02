@@ -1,0 +1,59 @@
+2025-09-02 10:12:11,185 [.NET TP Worker] ERROR CustomExceptionFilter - An unhandled exception occurred: No cities found for state ID 1003.
+QuitQEcommerce.Exceptions.NoEntriesInCollectionException: No cities found for state ID 1003.
+   at QuitQEcommerce.Services.AddressService.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AddressService.cs:line 128
+   at QuitQEcommerce.Controllers.AddressLocationController.GetCitiesByState(Int32 stateId) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AddressLocationController.cs:line 69
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2025-09-02 10:13:45,123 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: ram
+2025-09-02 10:13:45,155 [.NET TP Worker] INFO  AuthService - Starting registration process for username: ram with role: Buyer
+2025-09-02 10:13:45,541 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: ram
+2025-09-02 10:13:45,598 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 3007
+2025-09-02 10:13:45,768 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 3007 with role: Buyer
+2025-09-02 10:13:46,047 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: ram with role: Buyer
+2025-09-02 10:13:46,051 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: ram
+2025-09-02 10:16:29,097 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: ram
+2025-09-02 10:16:29,143 [.NET TP Worker] INFO  AuthService - Login attempt for username: ram from IP: Unknown
+2025-09-02 10:16:29,453 [.NET TP Worker] INFO  AuthService - Login successful for username: ram, Role: Buyer, RefId: 3007 from IP: Unknown
+2025-09-02 10:16:29,455 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: ram
+2025-09-02 10:53:50,989 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-09-02 10:53:51,018 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-09-02 10:53:51,423 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-09-02 10:53:51,461 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-09-02 10:53:51,463 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-09-02 17:23:42,992 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: admin
+2025-09-02 17:23:43,021 [.NET TP Worker] INFO  AuthService - Login attempt for username: admin from IP: Unknown
+2025-09-02 17:23:43,357 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-09-02 17:23:43,420 [.NET TP Worker] INFO  AuthService - Login successful for username: admin, Role: Admin, RefId: 1003 from IP: Unknown
+2025-09-02 17:23:43,421 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: admin
+2025-09-02 17:25:08,426 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: giri
+2025-09-02 17:25:08,437 [.NET TP Worker] INFO  AuthService - Login attempt for username: giri from IP: Unknown
+2025-09-02 17:25:08,566 [.NET TP Worker] INFO  AuthService - Login successful for username: giri, Role: Buyer, RefId: 3006 from IP: Unknown
+2025-09-02 17:25:08,566 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: giri
+2025-09-02 17:26:04,226 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: zara
+2025-09-02 17:26:04,249 [.NET TP Worker] INFO  AuthService - Login attempt for username: zara from IP: Unknown
+2025-09-02 17:26:04,286 [.NET TP Worker] WARN  AuthService - User details not found for RefId: 1003, using fallback user object
+2025-09-02 17:26:04,311 [.NET TP Worker] INFO  AuthService - Login successful for username: zara, Role: Seller, RefId: 1003 from IP: Unknown
+2025-09-02 17:26:04,312 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: zara
+2025-09-02 17:31:18,928 [.NET TP Worker] INFO  AuthenticationController - User registration attempt for username: thendral
+2025-09-02 17:31:18,938 [.NET TP Worker] INFO  AuthService - Starting registration process for username: thendral with role: Buyer
+2025-09-02 17:31:19,091 [.NET TP Worker] INFO  AuthService - AuthUser created successfully for username: thendral
+2025-09-02 17:31:19,129 [.NET TP Worker] INFO  AuthService - User created successfully with ID: 3008
+2025-09-02 17:31:19,196 [.NET TP Worker] INFO  AuthService - UserRole created successfully for user ID: 3008 with role: Buyer
+2025-09-02 17:31:19,289 [.NET TP Worker] INFO  AuthService - Registration completed successfully for username: thendral with role: Buyer
+2025-09-02 17:31:19,290 [.NET TP Worker] INFO  AuthenticationController - User registration successful for username: thendral
+2025-09-02 17:31:32,327 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: thendral
+2025-09-02 17:31:32,327 [.NET TP Worker] INFO  AuthService - Login attempt for username: thendral from IP: Unknown
+2025-09-02 17:31:32,347 [.NET TP Worker] WARN  AuthService - Login failed: Invalid password for username 'thendral' from IP: Unknown
+2025-09-02 17:31:32,844 [.NET TP Worker] WARN  AuthenticationController - Login failed for username 'thendral': Invalid username or password.
+QuitQEcommerce.Exceptions.UnauthorizedAccessException: Invalid username or password.
+   at QuitQEcommerce.Services.AuthService.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Services\AuthService.cs:line 234
+   at QuitQEcommerce.Controllers.AuthenticationController.Login(LoginRequestDTO loginDTO) in C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\AuthenticationController.cs:line 128
+2025-09-02 17:31:41,676 [.NET TP Worker] INFO  AuthenticationController - Login attempt for username: thendral
+2025-09-02 17:31:41,692 [.NET TP Worker] INFO  AuthService - Login attempt for username: thendral from IP: Unknown
+2025-09-02 17:31:41,759 [.NET TP Worker] INFO  AuthService - Login successful for username: thendral, Role: Buyer, RefId: 3008 from IP: Unknown
+2025-09-02 17:31:41,760 [.NET TP Worker] INFO  AuthenticationController - Login successful for username: thendral

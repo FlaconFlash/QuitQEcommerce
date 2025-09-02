@@ -3,7 +3,7 @@ using QuitQEcommerce.Models.DTOs.Common;
 using QuitQEcommerce.Models.DTOs.Product;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using QuitQEcommerce.Models; // Make sure to include this for the ProductImages model
+using QuitQEcommerce.Models; 
 
 namespace QuitQEcommerce.Interfaces
 {
@@ -16,8 +16,6 @@ namespace QuitQEcommerce.Interfaces
         Task<QuitQEcommerce.Models.DTOs.Product.ProductDetailsDTO> AddProductImage(AddProductImageDTO imageDTO);
         Task<bool> RemoveProductImage(int imageSino);
         Task<PaginatedResponseDTO<ProductSearchResponseDTO>> SearchProducts(ProductSearchRequestDTO searchRequest);
-
-        // NEW: Add a method to get a single product image by its ID
         Task<ProductImages> GetProductImage(int imageSino);
     }
 }

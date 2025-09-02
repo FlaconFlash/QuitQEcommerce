@@ -27,7 +27,6 @@ namespace QuitQEcommerce.Repositories
 
         public async Task<User?> Get(int key)
         {
-            // Eager load related entities for user profile display
             return await _context.Users
                 .Include(u => u.Address)
                     .ThenInclude(a => a.CityMaster)
@@ -37,7 +36,6 @@ namespace QuitQEcommerce.Repositories
                 .FirstOrDefaultAsync(u => u.UserId == key);
         }
 
-        // NEW: Method to get all users for the admin dashboard
         public async Task<ICollection<User>> GetAllUsers()
         {
             return await _context.Users.ToListAsync();

@@ -36,6 +36,5 @@ namespace QuitQEcommerce.Repositories
                 .ToListAsync();
         }
 
-        // The GetAddressesByUserId method has been removed from here
     }
 }

@@ -1,5 +1,4 @@
-﻿// C:\Users\visha\OneDrive\Desktop\DotNet\Project\QuitQEcommerceSolution\QuitQEcommerce\Controllers\ProductController.cs
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -271,7 +270,6 @@ namespace QuitQEcommerce.Controllers
         {
             try
             {
-                // Retrieve the image to get its associated product ID
                 var imageToDelete = await _productService.GetProductImage(imageSino);
                 if (imageToDelete == null)
                 {

@@ -1,0 +1,20 @@
+/* src/components/products/ProductDetails.module.css */
+.imageContainer {
+    position: relative;
+    cursor: grab;
+    overflow: hidden;
+}
+
+.productImage {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Add a simple fade-in/out animation for image transitions */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.productImage {
+    animation: fadeIn 0.5s ease-in-out;
+}

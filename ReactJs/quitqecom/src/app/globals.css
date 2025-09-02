@@ -1,169 +1,278 @@
 /* src/app/globals.css */
-
 body {
-  /* UPDATED: Using a modern sans-serif font stack */
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-  background-color: #f8f9fa;
-  margin: 0;
-  /* Removed the flexbox properties from body to prevent conflicts with Navbar */
+    /* UPDATED: Using a modern sans-serif font stack */
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    /* UPDATED: Changed background to a subtle color */
+    background-color: #ecf0f5;
+    margin: 0;
+    /* ADDED: This prevents horizontal scrolling on all pages */
+    overflow-x: hidden;
+    /* Removed padding-top from the body to prevent the admin panel from having an empty space at the top */
 }
 
 /* Base styles for headings and text to give a modern feel */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 600; /* Use a semi-bold weight for emphasis */
-  color: #333; /* Darker text for better contrast */
+    font-weight: 600; /* Use a semi-bold weight for emphasis */
+    color: #333; /* Darker text for better contrast */
 }
 
 /* Adjust sizes for better visual hierarchy */
 h1 {
-  font-size: 2.5rem; /* Larger font for main titles */
+    font-size: 2.5rem; /* Larger font for main titles */
 }
 
 h2 {
-  font-size: 2rem;
+    font-size: 2rem;
 }
 
 h3 {
-  font-size: 1.75rem;
+    font-size: 1.75rem;
 }
 
 .card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
 .card-text {
-  font-size: 1rem;
-  color: #555; /* A slightly darker gray for better readability */
+    font-size: 1rem;
+    color: #0a0a0a; /* A slightly darker gray for better readability */
 }
 
 /* Make buttons feel more modern with a smoother transition */
 .btn {
-  transition: all 0.3s ease-in-out;
-  border-radius: 8px; /* Slightly rounded buttons */
-  font-weight: 500;
+    transition: all 0.3s ease-in-out;
+    border-radius: 8px; /* Slightly rounded buttons */
+    font-weight: 500;
 }
 
 /* Add a hover effect to product cards for an interactive feel */
 .card:hover {
-  transform: translateY(-5px); /* Lift the card slightly */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+    transform: translateY(-5px); /* Lift the card slightly */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
 }
 
 /* ADDED: CSS for consistent product images in the catalog */
 .card-img-top {
-  width: 100%;
-  height: 200px;
-  object-fit: contain;
-  padding: 10px;
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    padding: 10px;
 }
 
 /* ADDED: CSS for the product details image */
 .product-details-img {
-  max-width: 100%;
-  max-height: 400px;
-  object-fit: contain;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
 }
 
 /* NEW: Modern Login Page Styles */
 .login-container {
-  background-color: #ffffff;
-  border-radius: 15px; /* More rounded corners */
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Deeper shadow for pop-out effect */
-  padding: 40px; /* More internal spacing */
-  max-width: 450px; /* Slightly wider card */
-  width: 90%; /* Responsive width */
-  text-align: center;
-  position: relative; /* For decorative elements */
-  overflow: hidden; /* Hide overflow from decorative elements */
-  z-index: 1; /* Ensure it's above background elements */
+    background-color: #ffffff;
+    border-radius: 15px; /* More rounded corners */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Deeper shadow for pop-out effect */
+    padding: 40px; /* More internal spacing */
+    max-width: 450px; /* Slightly wider card */
+    width: 90%; /* Responsive width */
+    text-align: center;
+    position: relative; /* For decorative elements */
+    overflow: hidden; /* Hide overflow from decorative elements */
+    z-index: 1; /* Ensure it's above background elements */
 }
 
 .login-container::before,
 .login-container::after {
-  content: '';
-  position: absolute;
-  background: linear-gradient(45deg, #a7e9af, #80d0c7); /* Subtle decorative gradient */
-  border-radius: 50%;
-  opacity: 0.3;
-  filter: blur(30px);
-  z-index: -1;
+    content: '';
+    position: absolute;
+    background: linear-gradient(45deg, #a7e9af, #80d0c7); /* Subtle decorative gradient */
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(30px);
+    z-index: -1;
 }
 
 .login-container::before {
-  width: 150px;
-  height: 150px;
-  top: -50px;
-  left: -50px;
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    left: -50px;
 }
 
 .login-container::after {
-  width: 200px;
-  height: 200px;
-  bottom: -70px;
-  right: -70px;
+    width: 200px;
+    height: 200px;
+    bottom: -70px;
+    right: -70px;
 }
 
-
 .login-title {
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin-bottom: 30px;
-  color: #2c3e50; /* Darker, more prominent title */
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #2c3e50; /* Darker, more prominent title */
 }
 
 .form-control-modern {
-  border: 1px solid #ced4da;
-  border-radius: 8px; /* Rounded input fields */
-  padding: 12px 15px;
-  font-size: 1rem;
-  margin-bottom: 20px; /* More space between inputs */
-  box-shadow: inset 0 0px 3px rgba(0, 0, 0, 0.05); /* Subtle inner shadow */
+    border: 1px solid #ced4da;
+    border-radius: 8px; /* Rounded input fields */
+    padding: 12px 15px;
+    font-size: 1rem;
+    margin-bottom: 20px; /* More space between inputs */
+    box-shadow: inset 0 0px 3px rgba(0, 0, 0, 0.05); /* Subtle inner shadow */
 }
 
 .form-control-modern:focus {
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
 }
 
 .btn-modern-primary {
-  background-color: #007bff;
-  color: white;
-  font-weight: 600;
-  padding: 12px 25px;
-  border-radius: 25px; /* Pill-shaped button */
-  border: none;
-  font-size: 1.1rem;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 25px; /* Pill-shaped button */
+    border: none;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
 }
 
 .btn-modern-primary:hover {
-  background-color: #0056b3;
-  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
-  transform: translateY(-2px);
+    background-color: #0056b3;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+    transform: translateY(-2px);
 }
 
 .login-links {
-  margin-top: 25px;
-  font-size: 0.95rem;
+    margin-top: 25px;
+    font-size: 0.95rem;
 }
 
 .login-links a {
-  color: #007bff;
-  text-decoration: none;
-  font-weight: 500;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
 }
 
 .login-links a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 /* NEW: Centering wrapper for login/register pages */
 .center-content-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 56px); /* Subtract navbar height for correct vertical centering */
-  padding-top: 56px; /* Add padding to prevent content from going under navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* NEW: Register page specific styles */
+.register-container {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    max-width: 800px; /* Adjusted max-width to make it smaller */
+    width: 95%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.register-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.form-label-modern {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+    text-align: left;
+    display: block;
+}
+
+/* ADMIN DASHBOARD STYLES */
+/* UPDATED: Adjusted layout for responsiveness */
+.admin-layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f7fa;
+}
+
+.admin-sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: white;
+    position: sticky;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-sidebar-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-sidebar .nav-link {
+    font-size: 1.1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+}
+
+.admin-sidebar .nav-link.active-link {
+    background-color: #34495e;
+    font-weight: bold;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #34495e;
+}
+
+.admin-sidebar .nav-link svg {
+    margin-right: 0.75rem;
+    fill: currentColor;
+}
+
+.admin-main-content {
+    margin-left: 250px;
+    padding: 2rem;
+    flex-grow: 1;
+    overflow-y: auto;
+    height: 100vh; /* Changed to 100vh to fill the height */
+}
+
+/* NEW: Mobile Responsiveness for Admin Panel */
+@media (max-width: 768px) {
+    .admin-layout-wrapper {
+        flex-direction: column; /* Stack items on small screens */
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative; /* Position sidebar in the normal flow */
+        box-shadow: none;
+        overflow-y: visible;
+        padding: 0;
+    }
+
+    .admin-main-content {
+        margin-left: 0; /* Remove fixed margin for main content */
+        padding: 1rem;
+        height: auto;
+    }
 }

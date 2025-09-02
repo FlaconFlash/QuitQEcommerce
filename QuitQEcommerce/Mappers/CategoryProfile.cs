@@ -15,9 +15,7 @@ namespace QuitQEcommerce.Mappers
             CreateMap<CategoryDTO, CategoryMaster>()
                 .ForMember(dest => dest.StatusMaster, opt => opt.Ignore())
                 .ForMember(dest => dest.Products, opt => opt.Ignore())
-                .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null)); // Only map non-null properties
-
-            // General Status DTO mappings for various status masters
+                .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null)); 
             CreateMap<StatusMaster, StatusDTO>()
                 .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.StatusId))
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.StatusName));

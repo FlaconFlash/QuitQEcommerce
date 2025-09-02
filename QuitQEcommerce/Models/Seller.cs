@@ -17,7 +17,6 @@ namespace QuitQEcommerce.Models
         [StringLength(100)]
         public string Email { get; set; } = string.Empty;
 
-        // Password handled by AuthUser for login
         [StringLength(15)]
         public string PhoneNumber { get; set; } = string.Empty;
 

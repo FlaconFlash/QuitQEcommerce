@@ -17,7 +17,7 @@ namespace QuitQEcommerce.Controllers
     {
         private readonly ICartService _cartService;
         private readonly ILogger<CartController> _logger;
-        private readonly IOrderService _orderService; // Added IOrderService
+        private readonly IOrderService _orderService;
 
         public CartController(ICartService cartService, ILogger<CartController> logger, IOrderService orderService)
         {
@@ -39,9 +39,9 @@ namespace QuitQEcommerce.Controllers
         [ProducesResponseType(typeof(CartItemDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] // If UserId in DTO doesn't match token
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)] // Product not found
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)] // Out of stock
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] 
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)] 
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status409Conflict)] 
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> AddToCart([FromBody] AddToCartDTO addToCartDTO)
         {
@@ -220,7 +220,7 @@ namespace QuitQEcommerce.Controllers
             try
             {
                 var tokenUserId = GetUserIdFromToken();
-                checkoutDTO.UserId = tokenUserId; // Always use the user ID from the token
+                checkoutDTO.UserId = tokenUserId; 
 
                 var order = await _cartService.Checkout(checkoutDTO);
                 return Ok(order);

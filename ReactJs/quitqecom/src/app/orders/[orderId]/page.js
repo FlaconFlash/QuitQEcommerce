@@ -38,7 +38,7 @@ function OrderDetailsPage() {
                 const updateData = { orderId: parseInt(orderId), newStatusId };
                 await updateOrderStatus(updateData);
                 alert('Order status updated successfully!');
-                fetchOrderDetails(); // Refresh the order details
+                fetchOrderDetails();
             } catch (err) {
                 alert('Failed to update order status: ' + (err.response?.data?.errorMessage || 'Please try again.'));
             }
@@ -93,7 +93,6 @@ function OrderDetailsPage() {
                 
                 {canCancel && (
                     <div className="mt-4">
-                        {/* Assuming a cancelOrder API call would be made here. */}
                         <button onClick={() => alert('This button will trigger the cancel API')} className="btn btn-danger">Cancel Order</button>
                     </div>
                 )}

@@ -21,10 +21,6 @@ namespace QuitQEcommerce.Models
         public int Quantity { get; set; }
 
         public DateTime AddedDate { get; set; } = DateTime.Now;
-
-        // No direct price here as per your SQL schema, price will be in CartDetails.
-        // The unique constraint (user_id, product_id) will be handled in the DbContext fluent API.
-
         public ICollection<CartDetails>? CartDetails { get; set; }
     }
 }

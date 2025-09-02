@@ -1,5 +1,4 @@
-﻿// QuitQEcommerce.Services/AuthService.cs
-using AutoMapper;
+﻿using AutoMapper;
 using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
@@ -62,7 +61,6 @@ namespace QuitQEcommerce.Services
                 throw new UserAlreadyExistsException($"User with username '{username}' already exists.");
             }
 
-            // Check if email already exists in User or Seller table
             if (registerDTO is RegisterUserRequestDTO userDto)
             {
                 var existingUser = (await _userRepo.GetAll()).FirstOrDefault(u => u.Email == userDto.Email);
@@ -91,7 +89,6 @@ namespace QuitQEcommerce.Services
                 }
             }
 
-            // AddressId validation
             if (registerDTO is RegisterUserRequestDTO registerUserDTO)
             {
                 if (registerUserDTO.AddressId.HasValue && await _addressRepo.Get(registerUserDTO.AddressId.Value) == null)
@@ -116,7 +113,6 @@ namespace QuitQEcommerce.Services
                 throw new NoSuchEntityException($"People Status with ID {peopleStatusId} not found for role '{role}'.");
             }
 
-            // Storing password securely 
             using var hmac = new HMACSHA512();
             var passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(GetPasswordFromRegisterDTO(registerDTO)));
             var passwordSalt = hmac.Key;
@@ -133,7 +129,7 @@ namespace QuitQEcommerce.Services
             _logger.Info($"AuthUser created successfully for username: {username}");
 
             int refId = 0;
-            // Creates user or seller based on the role
+
             if (role == "Buyer" && registerDTO is RegisterUserRequestDTO buyerRegisterDTO)
             {
                 User user = _mapper.Map<User>(buyerRegisterDTO);
@@ -152,7 +148,7 @@ namespace QuitQEcommerce.Services
             }
             else if (role == "Admin" && registerDTO is RegisterAdminDTO adminRegisterDTO)
             {
-                // Manually create User object for Admin
+
                 User user = new User
                 {
                     UserName = adminRegisterDTO.Username,
@@ -190,7 +186,6 @@ namespace QuitQEcommerce.Services
             await _userRoleRepo.Add(userRole);
             _logger.Info($"UserRole created successfully for user ID: {refId} with role: {role}");
 
-            // Corrected line for Register method
             var userForToken = await _userRepo.GetQueryable()
                                               .Where(u => u.UserId == refId)
                                               .Include(u => u.UserRoles)!
@@ -228,11 +223,9 @@ namespace QuitQEcommerce.Services
 
             _logger.Debug($"Found AuthUser for username: {loginDTO.Username}, Role: {authUser.Role}, RefId: {authUser.RefId}");
 
-            // Reconstruction of HMACSHA512
             using var hmac = new HMACSHA512(authUser.HashKey);
             var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDTO.Password));
 
-            // Comparing the password byte by byte
             for (int i = 0; i < computedHash.Length; i++)
             {
                 if (computedHash[i] != authUser.Password[i])
@@ -272,7 +265,6 @@ namespace QuitQEcommerce.Services
             {
                 UserId = authUser.RefId ?? 0,
                 UserName = authUser.Username,
-                // Ensure UserRoles is initialized for TokenService to work for this fallback
                 UserRoles = new List<UserRole> { new UserRole { Role = new Role { RoleName = authUser.Role } } }
             });
 
@@ -287,7 +279,6 @@ namespace QuitQEcommerce.Services
             };
         }
 
-        // Helper methods
         private string GetUsernameFromRegisterDTO<T>(T dto) where T : class
         {
             if (dto is RegisterUserRequestDTO userDto) return userDto.Username;
@@ -316,20 +307,18 @@ namespace QuitQEcommerce.Services
         {
             return role switch
             {
-                "Buyer" => 5,  // statusId for Buyer
+                "Buyer" => 5,
                 "Seller" => 6,
                 "Admin" => 1,
                 _ => throw new ArgumentException($"Unknown role: {role}")
             };
         }
 
-        // Helper method to get client IP (for logging purposes)
         private string GetClientIP()
         {
             try
             {
-                // This is a placeholder - in a real application, you'd get this from HttpContext
-                // For now, return a placeholder value
+
                 return "Unknown";
             }
             catch

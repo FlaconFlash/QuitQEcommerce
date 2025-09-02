@@ -4,10 +4,10 @@ using QuitQEcommerce.Exceptions;
 using QuitQEcommerce.Interfaces;
 using QuitQEcommerce.Models;
 using QuitQEcommerce.Models.DTOs;
-using QuitQEcommerce.Models.DTOs.Common; // Add this using directive for PaginatedResponseDTO
+using QuitQEcommerce.Models.DTOs.Common; 
 using QuitQEcommerce.Models.DTOs.Product;
-using System.Linq; // Ensure this is present
-using System.Threading.Tasks; // Ensure this is present
+using System.Linq; 
+using System.Threading.Tasks; 
 
 namespace QuitQEcommerce.Repositories
 {
@@ -30,23 +30,18 @@ namespace QuitQEcommerce.Repositories
                 .FirstOrDefaultAsync(p => p.ProductId == productId);
         }
 
-        /// <summary>
-        /// Searches products with optional filters and returns paginated results including total count.
-        /// </summary>
-        /// <param name="searchRequest">DTO containing search criteria and pagination parameters.</param>
-        /// <returns>A PaginatedResponseDTO of Product entities.</returns>
         public async Task<PaginatedResponseDTO<Product>> SearchProductsPaginated(ProductSearchRequestDTO searchRequest)
         {
             IQueryable<Product> query = _context.Products
                                                 .Include(p => p.CategoryMaster)
                                                 .Include(p => p.Seller)
                                                 .Include(p => p.ProductStatusMaster)
-                                                .Include(p => p.ProductImages); // Include ProductImages for full details
+                                                .Include(p => p.ProductImages); 
 
-            if (!string.IsNullOrWhiteSpace(searchRequest.SearchTerm)) // Changed from ProductName to SearchTerm to be generic
+            if (!string.IsNullOrWhiteSpace(searchRequest.SearchTerm)) 
             {
                 query = query.Where(p => p.ProductName.Contains(searchRequest.SearchTerm) ||
-                                         p.Description.Contains(searchRequest.SearchTerm)); // Assuming products have a Description
+                                         p.Description.Contains(searchRequest.SearchTerm));
             }
             if (searchRequest.CategoryId.HasValue)
             {
@@ -64,28 +59,24 @@ namespace QuitQEcommerce.Repositories
             {
                 query = query.Where(p => p.SellerId == searchRequest.SellerId.Value);
             }
-            if (searchRequest.ProductStatus.HasValue) // Assuming ProductStatus is part of ProductSearchRequestDTO
+            if (searchRequest.ProductStatus.HasValue) 
             {
                 query = query.Where(p => p.ProductStatus == searchRequest.ProductStatus.Value);
             }
             else
             {
-                // Default to active/available products if status not specified
-                query = query.Where(p => p.ProductStatus == 1); // Assuming 1 is 'Available' based on your context setup
+               
+                query = query.Where(p => p.ProductStatus == 1); 
             }
 
-            // Get total count BEFORE applying Skip/Take for pagination
             int totalCount = await query.CountAsync();
 
-            // Apply pagination
             var products = await query
-                .OrderBy(p => p.ProductId) // Ensure consistent ordering for pagination
-                                           // You might want to allow dynamic sorting via DTO
+                .OrderBy(p => p.ProductId) 
                 .Skip((searchRequest.PageNumber - 1) * searchRequest.PageSize)
                 .Take(searchRequest.PageSize)
                 .ToListAsync();
 
-            // Return the paginated response
             return new PaginatedResponseDTO<Product>(products, totalCount, searchRequest.PageNumber, searchRequest.PageSize);
         }
 

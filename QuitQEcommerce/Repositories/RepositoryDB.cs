@@ -1,5 +1,4 @@
-﻿// QuitQEcommerce.Repositories/RepositoryDB.cs
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using QuitQEcommerce.Contexts;
 using QuitQEcommerce.Interfaces;
 using System.Linq;
@@ -24,7 +23,6 @@ namespace QuitQEcommerce.Repositories
             return item;
         }
 
-        // Corrected Delete method for single keys
         public async Task<T> Delete(K key)
         {
             var item = await _dbSet.FindAsync(key);
@@ -32,12 +30,11 @@ namespace QuitQEcommerce.Repositories
             {
                 _dbSet.Remove(item);
                 await _context.SaveChangesAsync();
-                _context.ChangeTracker.Clear(); // Detach the entity
+                _context.ChangeTracker.Clear();
             }
             return item;
         }
 
-        // New Delete method for composite keys
         public async Task<T?> Delete(object[] keyValues)
         {
             var item = await _dbSet.FindAsync(keyValues);

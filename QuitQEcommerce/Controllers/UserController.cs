@@ -47,7 +47,6 @@ namespace QuitQEcommerce.Controllers
             return User.FindFirst(ClaimTypes.Role)?.Value ?? string.Empty;
         }
 
-        // NEW: Endpoint to get a list of all users (Admin only)
         [HttpGet("all")]
         [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(ICollection<UserProfileDTO>), StatusCodes.Status200OK)]
@@ -122,7 +121,7 @@ namespace QuitQEcommerce.Controllers
                 var tokenRefId = GetUserIdFromToken();
                 var role = GetUserRoleFromToken();
 
-                // Check if the user is an admin or is requesting their own addresses
+
                 if (role != "Admin" && tokenRefId != userId)
                 {
                     _logger.LogWarning("User {TokenRefId} attempted to access addresses of user {UserId} without permission.", tokenRefId, userId);
@@ -207,20 +206,17 @@ namespace QuitQEcommerce.Controllers
             }
         }
 
-        //delete the user by userID
         [HttpDelete("{userId}")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin")] // Restrict this endpoint to Admins only
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> DeleteUser(int userId)
         {
             try
             {
-                // The [Authorize(Roles = "Admin")] attribute handles all authorization.
-                // The logic to delete dependent data is now in UserService.
                 var result = await _userService.DeleteUser(userId);
 
                 if (!result)
@@ -238,7 +234,7 @@ namespace QuitQEcommerce.Controllers
             catch (Exceptions.UnauthorizedAccessException uae)
             {
                 _logger.LogError(uae, "Authorization error while deleting user profile for ID {UserId}.", userId);
-                return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, uae.Message)); // Changed to 403 as per authorization logic
+                return StatusCode(StatusCodes.Status403Forbidden, new ErrorModel(403, uae.Message)); 
             }
             catch (Exception ex)
             {

@@ -9,7 +9,7 @@ namespace QuitQEcommerce.Contexts
         {
         }
 
-        // DbSets for all your tables
+        // DbSets for the tables
         public DbSet<StatusMaster> StatusMasters { get; set; } = null!;
         public DbSet<PeopleStatusMaster> PeopleStatusMasters { get; set; } = null!;
         public DbSet<ProductStatusMaster> ProductStatusMasters { get; set; } = null!;
@@ -29,16 +29,15 @@ namespace QuitQEcommerce.Contexts
         public DbSet<Order> Orders { get; set; } = null!;
         public DbSet<OrderDetails> OrderDetails { get; set; } = null!;
 
-        // --- NEW DbSets for Role Management ---
+        //DbSets for Role Management
         public DbSet<Role> Roles { get; set; } = null!;
         public DbSet<UserRole> UserRoles { get; set; } = null!;
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configure relationships and constraints for existing entities
+            // Configured relationships and constraints for existing entities
 
-            // StatusMaster relationships
             modelBuilder.Entity<PeopleStatusMaster>()
                 .HasOne(ps => ps.StatusMaster)
                 .WithMany()
@@ -50,13 +49,6 @@ namespace QuitQEcommerce.Contexts
                 .WithMany()
                 .HasForeignKey(prs => prs.Status)
                 .OnDelete(DeleteBehavior.Restrict);
-
-            // Removed the incorrect relationship configuration for OrderStatusMaster
-            // modelBuilder.Entity<OrderStatusMaster>()
-            //     .HasOne(os => os.StatusMaster)
-            //     .WithMany()
-            //     .HasForeignKey(os => os.Status)
-            //     .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<CountryMaster>()
                 .HasOne(c => c.StatusMaster)
@@ -94,8 +86,6 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(pi => pi.Status)
                 .OnDelete(DeleteBehavior.Restrict);
 
-
-            // Location relationships
             modelBuilder.Entity<StateMaster>()
                 .HasOne(s => s.CountryMaster)
                 .WithMany(c => c.States)
@@ -114,8 +104,6 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(a => a.CityId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-
-            // User and Seller relationships
             modelBuilder.Entity<User>()
                 .HasKey(u => u.UserId); // Explicitly define UserId as Primary Key for User
 
@@ -147,7 +135,6 @@ namespace QuitQEcommerce.Contexts
             modelBuilder.Entity<AuthUser>()
                 .HasKey(au => au.Username);
 
-            // Product relationships
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.Seller)
                 .WithMany(s => s.Products)
@@ -172,7 +159,6 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(pi => pi.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Cart relationships
             modelBuilder.Entity<Cart>()
                 .HasOne(c => c.User)
                 .WithMany(u => u.Carts)
@@ -189,7 +175,6 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(c => c.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // CartDetails relationships
             modelBuilder.Entity<CartDetails>()
                 .HasOne(cd => cd.Cart)
                 .WithMany(c => c.CartDetails)
@@ -206,7 +191,6 @@ namespace QuitQEcommerce.Contexts
                 .HasIndex(cd => new { cd.CartId, cd.ProductId })
                 .IsUnique();
 
-            // Order relationships
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.User)
                 .WithMany(u => u.Orders)
@@ -225,7 +209,6 @@ namespace QuitQEcommerce.Contexts
                 .HasForeignKey(o => o.OrderStatus)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // OrderDetails relationships
             modelBuilder.Entity<OrderDetails>()
                 .HasOne(od => od.Order)
                 .WithMany(o => o.OrderDetails)
@@ -242,9 +225,6 @@ namespace QuitQEcommerce.Contexts
                 .HasIndex(od => new { od.OrderId, od.ProductId })
                 .IsUnique();
 
-
-            // --- NEW Role Management Configurations ---
-            // Configure the many-to-many relationship for UserRoles
             modelBuilder.Entity<UserRole>()
                 .HasKey(ur => new { ur.UserId, ur.RoleId }); // Composite primary key using UserId
 
@@ -258,7 +238,6 @@ namespace QuitQEcommerce.Contexts
                 .WithMany(r => r.UserRoles)
                 .HasForeignKey(ur => ur.RoleId);
 
-            // --- Seed Data for Roles (NEW) ---
             modelBuilder.Entity<Role>().HasData(
                 new Role { RoleId = 1, RoleName = "Admin" },
                 new Role { RoleId = 2, RoleName = "Seller" },
@@ -266,7 +245,6 @@ namespace QuitQEcommerce.Contexts
             );
 
 
-            // Seed Data for existing Status Masters
             modelBuilder.Entity<StatusMaster>().HasData(
                 new StatusMaster { StatusId = 1, StatusName = "Active" },
                 new StatusMaster { StatusId = 2, StatusName = "Inactive" },
@@ -289,7 +267,6 @@ namespace QuitQEcommerce.Contexts
                 new ProductStatusMaster { StatusId = 3, StatusName = "Discontinued", Status = 2 }
             );
 
-            // Corrected Seed Data for OrderStatusMaster (removed the redundant 'Status' property)
             modelBuilder.Entity<OrderStatusMaster>().HasData(
                 new OrderStatusMaster { StatusId = 1, StatusName = "Pending" },
                 new OrderStatusMaster { StatusId = 2, StatusName = "Processing" },
@@ -299,7 +276,6 @@ namespace QuitQEcommerce.Contexts
                 new OrderStatusMaster { StatusId = 6, StatusName = "Returned" }
             );
 
-            // Important: Call the base method to ensure inherited configurations are applied
             base.OnModelCreating(modelBuilder);
         }
     }

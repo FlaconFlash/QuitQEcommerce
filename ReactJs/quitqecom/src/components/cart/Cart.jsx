@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCart, removeFromCart, updateCartQuantity } from '../../api/cart.api';
@@ -20,7 +19,11 @@ function Cart() {
             setCart(response.data);
         } catch (err) {
             console.error('Failed to fetch cart:', err);
-            setError(err.response?.data?.errorMessage || 'Failed to load cart.');
+            if (err.response && err.response.status === 404) {
+                setCart({ items: [] });
+            } else {
+                setError(err.response?.data?.errorMessage || 'Failed to load cart.');
+            }
         } finally {
             setLoading(false);
         }
@@ -36,7 +39,7 @@ function Cart() {
         if (newQuantity < 1) return;
         try {
             await updateCartQuantity({ cartId, newQuantity });
-            fetchCart(); // Refresh the cart
+            fetchCart();
         } catch (err) {
             alert('Failed to update quantity. ' + (err.response?.data?.errorMessage || 'Please try again.'));
         }
@@ -46,7 +49,7 @@ function Cart() {
         if (window.confirm('Are you sure you want to remove this item?')) {
             try {
                 await removeFromCart(cartId);
-                fetchCart(); // Refresh the cart
+                fetchCart();
             } catch (err) {
                 alert('Failed to remove item. ' + (err.response?.data?.errorMessage || 'Please try again.'));
             }
@@ -67,7 +70,6 @@ function Cart() {
     return (
         <div className="container my-4">
             <div className="row">
-                {/* Left Column: Cart Items List */}
                 <div className="col-lg-8">
                     <div className="card">
                         <div className="card-header">
@@ -76,9 +78,9 @@ function Cart() {
                         <ul className="list-group list-group-flush">
                             {cart.items.map(item => (
                                 <li key={item.cartId} className="list-group-item d-flex align-items-center">
-                                    <img 
+                                    <img
                                         src={item.productThumbnail || 'https://placehold.co/100x100/E0F2F7/007bff?text=No+Image'}
-                                        alt={item.productName} 
+                                        alt={item.productName}
                                         className="me-3 rounded"
                                         style={{ width: '100px', height: '100px', objectFit: 'contain' }}
                                     />
@@ -89,9 +91,9 @@ function Cart() {
                                     </div>
                                     <div className="d-flex align-items-center">
                                         <div className="input-group" style={{ width: '120px' }}>
-                                            <button 
-                                                className="btn btn-outline-secondary" 
-                                                type="button" 
+                                            <button
+                                                className="btn btn-outline-secondary"
+                                                type="button"
                                                 onClick={() => handleUpdateQuantity(item.cartId, item.quantity - 1)}
                                                 disabled={item.quantity <= 1}
                                             >-</button>
@@ -101,14 +103,14 @@ function Cart() {
                                                 value={item.quantity}
                                                 readOnly
                                             />
-                                            <button 
-                                                className="btn btn-outline-secondary" 
+                                            <button
+                                                className="btn btn-outline-secondary"
                                                 type="button"
                                                 onClick={() => handleUpdateQuantity(item.cartId, item.quantity + 1)}
                                             >+</button>
                                         </div>
-                                        <button 
-                                            onClick={() => handleRemoveItem(item.cartId)} 
+                                        <button
+                                            onClick={() => handleRemoveItem(item.cartId)}
                                             className="btn btn-danger btn-sm ms-3"
                                         >
                                             Remove
@@ -119,8 +121,6 @@ function Cart() {
                         </ul>
                     </div>
                 </div>
-
-                {/* Right Column: Price Details */}
                 <div className="col-lg-4">
                     <div className="card">
                         <div className="card-header">

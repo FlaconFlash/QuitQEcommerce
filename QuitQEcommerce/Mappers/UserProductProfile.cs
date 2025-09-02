@@ -11,7 +11,6 @@ namespace QuitQEcommerce.Mappers
     {
         public UserProductProfile()
         {
-            // User Mappings
             CreateMap<User, UserProfileDTO>()
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.PeopleStatusMaster != null ? src.PeopleStatusMaster.StatusName : string.Empty));
             CreateMap<UpdateUserDTO, User>()
@@ -21,17 +20,13 @@ namespace QuitQEcommerce.Mappers
                 .ForMember(dest => dest.Orders, opt => opt.Ignore())
                 .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
 
-            // Product Mappings
             CreateMap<Product, AddProductDTO>().ReverseMap();
 
-            // This is the CRUCIAL mapping that was missing or incorrect
             CreateMap<UpdateProductDTO, Product>()
                 .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
 
-            // NEW MAPPING: Map ProductImages to ProductImageDTO
             CreateMap<ProductImages, ProductImageDTO>();
 
-            // UPDATED MAPPING: Map Product to ProductDetailsDTO
             CreateMap<Product, ProductDetailsDTO>()
                 .ForMember(dest => dest.SellerName, opt => opt.MapFrom(src => src.Seller != null ? src.Seller.SellerName : string.Empty))
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.CategoryMaster != null ? src.CategoryMaster.CategoryName : string.Empty))

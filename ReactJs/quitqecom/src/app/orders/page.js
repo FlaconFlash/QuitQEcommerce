@@ -18,7 +18,11 @@ function OrderHistory() {
             setOrders(response.data);
         } catch (err) {
             console.error('Failed to fetch orders:', err);
-            setError(err.response?.data?.errorMessage || 'Failed to load order history.');
+            if (err.response && err.response.status === 404) {
+                setOrders([]);
+            } else {
+                setError(err.response?.data?.errorMessage || 'Failed to load order history.');
+            }
         } finally {
             setLoading(false);
         }
@@ -35,7 +39,7 @@ function OrderHistory() {
             try {
                 await cancelOrder(orderId);
                 alert('Order cancelled successfully!');
-                fetchOrders(); // Refresh the order list
+                fetchOrders();
             } catch (err) {
                 alert('Failed to cancel order: ' + (err.response?.data?.errorMessage || 'Please try again.'));
             }
@@ -47,30 +51,30 @@ function OrderHistory() {
     if (orders.length === 0) return <div className="alert alert-info">You have no orders yet.</div>;
 
     return (
-        <ProtectedRoute roles={['User', 'Buyer', 'Admin']}>
-            <div className="card my-4">
-                <div className="card-header">
-                    <h2>Order History</h2>
-                </div>
-                <ul className="list-group list-group-flush">
-                    {orders.map(order => (
-                        <li key={order.orderId} className="list-group-item">
-                            <h5 className="mb-1">Order #{order.orderId}</h5>
-                            <p className="mb-1"><strong>Status:</strong> {order.orderStatusName}</p>
-                            <p className="mb-1"><strong>Total:</strong> ₹{order.totalAmount.toFixed(2)}</p>
-                            <p className="mb-1"><strong>Order Date:</strong> {new Date(order.orderDate).toLocaleDateString()}</p>
-                            <div className="mt-2">
-                                <Link href={`/orders/${order.orderId}`} className="btn btn-info btn-sm me-2">View Details</Link>
-                                {(order.orderStatusName === 'Pending' || order.orderStatusName === 'Processing') && (
-                                    <button onClick={() => handleCancelOrder(order.orderId)} className="btn btn-danger btn-sm">Cancel Order</button>
-                                )}
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+        <div className="card my-4">
+            <div className="card-header">
+                <h2>Order History</h2>
             </div>
-        </ProtectedRoute>
+            <ul className="list-group list-group-flush">
+                {orders.map(order => (
+                    <li key={order.orderId} className="list-group-item">
+                        <h5 className="mb-1">Order #{order.orderId}</h5>
+                        <p className="mb-1"><strong>Status:</strong> {order.orderStatusName}</p>
+                        <p className="mb-1"><strong>Total:</strong> ₹{order.totalAmount.toFixed(2)}</p>
+                        <p className="mb-1"><strong>Order Date:</strong> {new Date(order.orderDate).toLocaleDateString()}</p>
+                        <div className="mt-2">
+                            <Link href={`/orders/${order.orderId}`} className="btn btn-info btn-sm me-2">View Details</Link>
+                            {(order.orderStatusName === 'Pending' || order.orderStatusName === 'Processing') && (
+                                <button onClick={() => handleCancelOrder(order.orderId)} className="btn btn-danger btn-sm">Cancel Order</button>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 }
 
-export default OrderHistory;
+export default function OrdersPage() {
+    return <ProtectedRoute roles={['User', 'Buyer', 'Admin']}><OrderHistory /></ProtectedRoute>;
+}

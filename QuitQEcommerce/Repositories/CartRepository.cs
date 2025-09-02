@@ -23,8 +23,8 @@ namespace QuitQEcommerce.Repositories
         {
             return await _context.Carts
                 .Where(c => c.UserId == userId)
-                .Include(c => c.Product) // Include product details for cart items
-                .Include(c => c.CartDetails) // Include cart details for price
+                .Include(c => c.Product) 
+                .Include(c => c.CartDetails) 
                 .ToListAsync();
         }
 

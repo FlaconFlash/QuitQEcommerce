@@ -27,7 +27,6 @@ namespace QuitQEcommerce.Services
             {
                 throw new NoSuchEntityException($"Order with ID {orderId} not found.");
             }
-            // Manual mapping to ensure nested properties are populated
             var orderDTO = _mapper.Map<OrderDTO>(order);
             if (order.OrderStatusMaster != null)
             {
@@ -46,7 +45,6 @@ namespace QuitQEcommerce.Services
             {
                 throw new NoEntriesInCollectionException($"No orders found for user ID {userId}.");
             }
-            // Manual mapping to ensure nested properties are populated
             var orderDTOs = new List<OrderDTO>();
             foreach (var order in orders)
             {
@@ -119,19 +117,12 @@ namespace QuitQEcommerce.Services
             {
                 throw new NoSuchEntityException($"Order with ID {orderId} not found.");
             }
-
-            // Define the status IDs for 'Pending', 'Processing', and 'Cancelled'
             const int pendingStatusId = 1;
-            const int processingStatusId = 2; // Assuming Processing is statusId 2 from your other code
-            const int cancelledStatusId = 5;  // Assuming Cancelled is statusId 5 from your other code
+            const int processingStatusId = 2; 
+            const int cancelledStatusId = 5; 
 
-            // Authorization logic:
-            // 1. Admins can cancel any order.
-            // 2. Users/Buyers can only cancel their own orders.
-            // 3. Sellers cannot cancel orders.
             if (userRole == "Admin")
             {
-                // Admin is authorized, proceed to status check
             }
             else if ((userRole == "User" || userRole == "Buyer"))
             {
@@ -142,17 +133,12 @@ namespace QuitQEcommerce.Services
             }
             else
             {
-                // Any other role, including 'Seller', is not authorized.
                 throw new System.UnauthorizedAccessException("You are not authorized to cancel this order.");
             }
-
-            // Status check: Only allow cancellation if the order is in a 'Pending' or 'Processing' state.
             if (orderToCancel.OrderStatus != pendingStatusId && orderToCancel.OrderStatus != processingStatusId)
             {
                 throw new InvalidOperationException("This order cannot be cancelled as it is no longer in a pending or processing state.");
             }
-
-            // Proceed with cancellation
             orderToCancel.OrderStatus = cancelledStatusId;
             var cancelledOrder = await _orderRepository.Update(orderToCancel);
 

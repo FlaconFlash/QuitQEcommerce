@@ -9,6 +9,6 @@ namespace QuitQEcommerce.Interfaces
         Task<UserProfileDTO> GetUserProfile(int userId);
         Task<UserProfileDTO> UpdateUserProfile(UpdateUserDTO userDTO);
         Task<bool> DeleteUser(int userId);
-        Task<ICollection<UserProfileDTO>> GetAllUsers(); // NEW: get all users
+        Task<ICollection<UserProfileDTO>> GetAllUsers();
     }
 }

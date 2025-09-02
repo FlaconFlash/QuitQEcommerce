@@ -22,7 +22,7 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous] // Anyone can view categories
+        [AllowAnonymous] 
         [ProducesResponseType(typeof(ICollection<CategoryDTO>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
@@ -46,7 +46,7 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpGet("{categoryId}")]
-        [AllowAnonymous] // Anyone can view category by ID
+        [AllowAnonymous] 
         [ProducesResponseType(typeof(CategoryDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
@@ -70,7 +70,7 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")] // Only admins can add categories
+        [Authorize(Roles = "Admin")] 
         [ProducesResponseType(typeof(CategoryDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
@@ -95,7 +95,7 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpPut]
-        [Authorize(Roles = "Admin")] // Only admins can update categories
+        [Authorize(Roles = "Admin")] 
         [ProducesResponseType(typeof(CategoryDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
@@ -126,7 +126,7 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpDelete("{categoryId}")]
-        [Authorize(Roles = "Admin")] // Only admins can delete categories
+        [Authorize(Roles = "Admin")] 
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]

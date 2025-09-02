@@ -38,6 +38,6 @@ namespace QuitQEcommerce.Models
         public ICollection<ProductImages>? ProductImages { get; set; }
         public ICollection<Cart>? Carts { get; set; }
         public ICollection<OrderDetails>? OrderDetails { get; set; }
-        public ICollection<CartDetails>? CartDetails { get; set; } // Linked to CartDetails
+        public ICollection<CartDetails>? CartDetails { get; set; }
     }
 }

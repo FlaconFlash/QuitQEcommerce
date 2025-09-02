@@ -21,8 +21,7 @@ namespace QuitQEcommerce.Models
         public int Quantity { get; set; }
 
         [Range(0.0, double.MaxValue)]
-        public double Price { get; set; } // Price at the time of order
+        public double Price { get; set; } 
 
-        // The unique constraint (order_id, product_id) will be handled in the DbContext fluent API.
     }
 }

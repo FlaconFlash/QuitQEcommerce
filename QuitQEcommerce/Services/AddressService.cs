@@ -145,10 +145,9 @@ namespace QuitQEcommerce.Services
             return _mapper.Map<ICollection<AddressDTO>>(addresses);
         }
 
-        // NEW: Implementation for managing master location data
         public async Task<CountryDTO> AddCountry(AddCountryDTO countryDTO)
         {
-            // Await the GetAll() call to get the in-memory collection first
+
             var allCountries = await _countryRepository.GetAll();
 
             var existingCountry = allCountries.FirstOrDefault(c => c.CountryName == countryDTO.CountryName);
@@ -158,7 +157,7 @@ namespace QuitQEcommerce.Services
             }
 
             var country = _mapper.Map<CountryMaster>(countryDTO);
-            country.Status = 1; // Set default status to Active
+            country.Status = 1; 
             var addedCountry = await _countryRepository.Add(country);
             return _mapper.Map<CountryDTO>(addedCountry);
         }
@@ -198,7 +197,7 @@ namespace QuitQEcommerce.Services
                 if (existingCountry == null) throw new NoSuchEntityException($"Country with ID {stateDTO.CountryId} not found for this state.");
 
                 var state = _mapper.Map<StateMaster>(stateDTO);
-                state.Status = 1; // Set default status to Active
+                state.Status = 1; 
                 var addedState = await _stateRepository.Add(state);
                 return _mapper.Map<StateDTO>(addedState);
             }
@@ -243,7 +242,7 @@ namespace QuitQEcommerce.Services
                 if (existingState == null) throw new NoSuchEntityException($"State with ID {cityDTO.StateId} not found for this city.");
 
                 var city = _mapper.Map<CityMaster>(cityDTO);
-                city.Status = 1; // Set default status to Active
+                city.Status = 1; 
                 var addedCity = await _cityRepository.Add(city);
                 return _mapper.Map<CityDTO>(addedCity);
             }

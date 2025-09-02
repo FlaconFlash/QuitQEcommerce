@@ -122,7 +122,6 @@ namespace QuitQEcommerce.Controllers
             }
         }
 
-        // NEW: Public endpoint for product statuses, allows all users to access status names.
         [HttpGet("products/public")]
         [AllowAnonymous]
         [ProducesResponseType(typeof(ICollection<StatusDTO>), StatusCodes.Status200OK)]

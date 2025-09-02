@@ -16,7 +16,7 @@ namespace QuitQEcommerce.Tests
     {
         private Mock<IOrderRepository> _mockOrderRepository;
         private Mock<IMapper> _mockMapper;
-        private Mock<IUserRepository> _mockUserRepository; // New: Added mock for IUserRepository
+        private Mock<IUserRepository> _mockUserRepository;
         private OrderService _orderService;
 
         [SetUp]
@@ -24,12 +24,12 @@ namespace QuitQEcommerce.Tests
         {
             _mockOrderRepository = new Mock<IOrderRepository>();
             _mockMapper = new Mock<IMapper>();
-            _mockUserRepository = new Mock<IUserRepository>(); // New: Instantiated mock
+            _mockUserRepository = new Mock<IUserRepository>();
 
             _orderService = new OrderService(
                 _mockOrderRepository.Object,
                 _mockMapper.Object,
-                _mockUserRepository.Object // New: Passed the mock object
+                _mockUserRepository.Object
             );
         }
 
@@ -88,8 +88,22 @@ namespace QuitQEcommerce.Tests
             int userId = 1;
             var ordersFromRepo = new List<Order>
             {
-                new Order { OrderId = 1, UserId = userId, OrderStatus = 1 },
-                new Order { OrderId = 2, UserId = userId, OrderStatus = 2 }
+                new Order
+                {
+                    OrderId = 1,
+                    UserId = userId,
+                    OrderStatus = 1,
+                    OrderStatusMaster = new OrderStatusMaster { StatusId = 1, StatusName = "Pending" },
+                    ShippingAddress = new Address { DoorNumber = "10", StreetName = "Main St", Zipcode = "12345", CityMaster = new CityMaster { CityName = "Test City" } }
+                },
+                new Order
+                {
+                    OrderId = 2,
+                    UserId = userId,
+                    OrderStatus = 2,
+                    OrderStatusMaster = new OrderStatusMaster { StatusId = 2, StatusName = "Processing" },
+                    ShippingAddress = new Address { DoorNumber = "20", StreetName = "Second St", Zipcode = "54321", CityMaster = new CityMaster { CityName = "Other City" } }
+                }
             };
             var mappedOrderDTOs = new List<OrderDTO>
             {
@@ -99,8 +113,10 @@ namespace QuitQEcommerce.Tests
 
             _mockOrderRepository.Setup(repo => repo.GetOrdersByUserId(userId))
                                 .ReturnsAsync(ordersFromRepo);
-            _mockMapper.Setup(m => m.Map<ICollection<OrderDTO>>(ordersFromRepo))
-                       .Returns(mappedOrderDTOs);
+
+            // CORRECTED: Set up the mapper to return a non-null OrderDTO for EACH item in the loop
+            _mockMapper.Setup(m => m.Map<OrderDTO>(It.IsAny<Order>()))
+                       .Returns((Order src) => mappedOrderDTOs.FirstOrDefault(dto => dto.OrderId == src.OrderId));
 
             // Act
             var result = await _orderService.GetOrdersByUserId(userId);
@@ -111,7 +127,8 @@ namespace QuitQEcommerce.Tests
             Assert.That(result, Has.Some.Property("OrderId").EqualTo(1));
 
             _mockOrderRepository.Verify(repo => repo.GetOrdersByUserId(userId), Times.Once);
-            _mockMapper.Verify(m => m.Map<ICollection<OrderDTO>>(ordersFromRepo), Times.Once);
+            // Verify that the mapper was called twice, once for each order.
+            _mockMapper.Verify(m => m.Map<OrderDTO>(It.IsAny<Order>()), Times.Exactly(ordersFromRepo.Count));
         }
 
         [Test]
@@ -134,7 +151,7 @@ namespace QuitQEcommerce.Tests
         {
             _mockOrderRepository = null;
             _mockMapper = null;
-            _mockUserRepository = null; // New: Cleared mock object
+            _mockUserRepository = null;
             _orderService = null;
         }
     }

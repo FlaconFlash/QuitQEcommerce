@@ -1,6 +1,5 @@
-﻿// QuitQEcommerce.Interfaces/ITokenService.cs
-using QuitQEcommerce.Models;
-using QuitQEcommerce.Models.DTOs.Auth; // Ensure this using directive is present
+﻿using QuitQEcommerce.Models;
+using QuitQEcommerce.Models.DTOs.Auth;
 
 namespace QuitQEcommerce.Interfaces
 {

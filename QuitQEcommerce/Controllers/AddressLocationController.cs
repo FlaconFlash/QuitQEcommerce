@@ -16,7 +16,7 @@ namespace QuitQEcommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize] // All authenticated users can access, but actions are restricted by roles/ownership
+    [Authorize]
     public class AddressLocationController : ControllerBase
     {
         private readonly IAddressService _addressService;
@@ -71,8 +71,8 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpPost("address")]
-        [AllowAnonymous] // Add this line here to allow unauthenticated users
-        [Authorize(Roles = "User,Seller,Admin")] // Users, sellers, and admins can add addresses
+        [AllowAnonymous] 
+        [Authorize(Roles = "User,Seller,Admin")] 
         [ProducesResponseType(typeof(AddressDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
@@ -101,12 +101,12 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpPut("address")]
-        [Authorize(Roles = "User,Seller,Admin")] // Users, sellers, and admins can update addresses
+        [Authorize(Roles = "User,Seller,Admin")] 
         [ProducesResponseType(typeof(AddressDTO), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] // If user/seller tries to update another's address
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] 
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> UpdateAddress([FromBody] AddressDTO addressDTO)
         {
@@ -148,17 +148,17 @@ namespace QuitQEcommerce.Controllers
         }
 
         [HttpDelete("address/{addressId}")]
-        [Authorize(Roles = "User,Seller,Admin")] // Users, sellers, and admins can delete addresses
+        [Authorize(Roles = "User,Seller,Admin")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] // If user/seller tries to delete another's address
+        [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status403Forbidden)] 
         [ProducesResponseType(typeof(ErrorModel), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> DeleteAddress(int addressId)
         {
             try
             {
-                var existingAddress = await _addressService.GetAddressById(addressId); // Check if exists first for error message
+                var existingAddress = await _addressService.GetAddressById(addressId); 
 
                 string role = GetUserRoleFromToken();
                 int tokenRefId = GetUserIdFromToken();
@@ -189,7 +189,6 @@ namespace QuitQEcommerce.Controllers
             }
         }
 
-        // NEW: Endpoints for managing master location data
         [HttpPost("country")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AddCountry([FromBody] AddCountryDTO countryDTO)
